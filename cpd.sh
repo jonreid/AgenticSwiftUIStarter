@@ -2,8 +2,8 @@
 set -euo pipefail
 
 if ! command -v jscpd >/dev/null 2>&1; then
-    echo "jscpd not found. Install it with: brew install jscpd" >&2
-    exit 1
+  echo "jscpd not found. Install it with: brew install jscpd" >&2
+  exit 1
 fi
 
 exit_code=0
