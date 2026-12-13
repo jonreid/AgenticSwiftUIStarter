@@ -44,10 +44,10 @@ jobs:
       - name: Build and test
         run: scripts/build_and_test.sh
       - name: Shut down simulator for caching
-        if: steps.restore-simulator.outputs.cache-hit != 'true'
+        if: steps.restore-simulator.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main'
         run: xcrun simctl shutdown all
       - name: Save warmed simulator
-        if: steps.restore-simulator.outputs.cache-hit != 'true'
+        if: steps.restore-simulator.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main'
         uses: actions/cache/save@v6
         with:
           path: ${{ steps.simulator.outputs.device-dir }}
