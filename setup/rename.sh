@@ -77,7 +77,6 @@ shallowest_path_with_old_name() {
 
 remove_stale_build() {
   rm -rf "${NEW}Core/.build"
-  find . -type d -empty -not -path './.git/*' -delete
 }
 
 main "$@"
