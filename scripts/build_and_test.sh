@@ -9,7 +9,26 @@ main() {
   scripts/test_core.sh
   source scripts/test_reporting.sh
   build_and_report app_xcodebuild build-for-testing
+  boot_simulator
   run_and_report app_xcodebuild test-without-building
+}
+
+boot_simulator() {
+  echo "▶️ Booting $SIMULATOR simulator..."
+  local start=$SECONDS
+  if ! run_capturing xcrun simctl bootstatus "$(latest_simulator_udid)" -b -d; then
+    cat "$TEST_OUTPUT"
+    echo "❌ $SIMULATOR simulator failed to boot."
+    exit 1
+  fi
+  echo "✅ Booted $SIMULATOR simulator in $(elapsed_since "$start")."
+}
+
+latest_simulator_udid() {
+  xcrun simctl list devices available \
+    | grep "^ *$SIMULATOR (" \
+    | tail -1 \
+    | grep -oE '[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}'
 }
 
 app_xcodebuild() {
