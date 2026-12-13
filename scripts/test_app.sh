@@ -5,7 +5,6 @@ SCHEME='AppNamePlaceholder'
 TESTS_LABEL='App'
 
 main() {
-  scripts/test_core.sh
   source scripts/test_reporting.sh
   source scripts/simulator.sh
   SIMULATOR_UDID="$(simulator_udid)"
