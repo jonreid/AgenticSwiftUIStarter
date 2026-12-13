@@ -25,7 +25,7 @@ start_sampling_processes() {
 sample_processes() {
   for _ in {1..30}; do
     echo "--- $(date +%T) load: $(sysctl -n vm.loadavg)"
-    ps -c -Ao %cpu,rss,comm -r | head -9
+    ps -c -Ao %cpu,rss,comm -r | head -9 || true
     sleep 10
   done
 }
