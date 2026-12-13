@@ -3,11 +3,13 @@ set -euo pipefail
 
 SCHEME='AppNamePlaceholder'
 SIMULATOR='iPhone 17'
-
-./test_core.sh
-
 TESTS_LABEL='App'
-source ./test_reporting.sh
+
+main() {
+  ./test_core.sh
+  source ./test_reporting.sh
+  run_and_report run_app_tests
+}
 
 run_app_tests() {
   xcodebuild test \
@@ -28,4 +30,4 @@ report_warnings() {
   warnings_verdict
 }
 
-run_and_report run_app_tests
+main "$@"

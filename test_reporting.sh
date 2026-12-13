@@ -13,6 +13,30 @@ run_and_report() {
   passed_verdict
 }
 
+failure_verdict() {
+  if grep -q "Test run.*failed\|Test Suite.*failed\|recorded an issue" "$TEST_OUTPUT"; then
+    echo "❌ $TESTS_LABEL tests failed."
+  else
+    echo "❌ $TESTS_LABEL build failed."
+  fi
+}
+
+has_warnings() {
+  print_warnings > /dev/null
+}
+
+print_warnings() {
+  grep "recorded a warning" "$TEST_OUTPUT"
+}
+
+warnings_verdict() {
+  echo "❌ $TESTS_LABEL tests recorded warnings. Warnings fail the build."
+}
+
+passed_verdict() {
+  echo "✅ All $TESTS_LABEL tests passed: $(count_tests) tests."
+}
+
 count_tests() {
   awk '
     /Executed [0-9]+ tests?/ {
@@ -26,28 +50,4 @@ count_tests() {
       print xctest+swift+0
     }
   ' "$TEST_OUTPUT"
-}
-
-passed_verdict() {
-  echo "✅ All $TESTS_LABEL tests passed: $(count_tests) tests."
-}
-
-failure_verdict() {
-  if grep -q "Test run.*failed\|Test Suite.*failed\|recorded an issue" "$TEST_OUTPUT"; then
-    echo "❌ $TESTS_LABEL tests failed."
-  else
-    echo "❌ $TESTS_LABEL build failed."
-  fi
-}
-
-print_warnings() {
-  grep "recorded a warning" "$TEST_OUTPUT"
-}
-
-has_warnings() {
-  print_warnings > /dev/null
-}
-
-warnings_verdict() {
-  echo "❌ $TESTS_LABEL tests recorded warnings. Warnings fail the build."
 }
