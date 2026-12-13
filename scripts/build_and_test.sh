@@ -8,15 +8,23 @@ TESTS_LABEL='App'
 main() {
   scripts/test_core.sh
   source scripts/test_reporting.sh
+  find_simulator
   build_and_report app_xcodebuild build-for-testing
   boot_simulator
   run_and_report app_xcodebuild test-without-building
 }
 
+find_simulator() {
+  if ! SIMULATOR_UDID="$(latest_simulator_udid)"; then
+    echo "❌ No available $SIMULATOR simulator."
+    exit 1
+  fi
+}
+
 boot_simulator() {
   echo "▶️ Booting $SIMULATOR simulator..."
   local start=$SECONDS
-  if ! run_capturing xcrun simctl bootstatus "$(latest_simulator_udid)" -b -d; then
+  if ! run_capturing xcrun simctl bootstatus "$SIMULATOR_UDID" -b -d; then
     cat "$TEST_OUTPUT"
     echo "❌ $SIMULATOR simulator failed to boot."
     exit 1
@@ -35,7 +43,7 @@ app_xcodebuild() {
   xcodebuild "$1" \
     -scheme "$SCHEME" \
     -sdk iphonesimulator \
-    -destination "platform=iOS Simulator,OS=latest,name=$SIMULATOR" \
+    -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" \
     -disableAutomaticPackageResolution \
     CODE_SIGNING_ALLOWED='NO'
 }
