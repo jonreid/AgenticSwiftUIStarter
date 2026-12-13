@@ -7,7 +7,9 @@ main() {
   parse_options "$@"
   source scripts/test_reporting.sh
   cd AppNamePlaceholderCore
-  run_and_report run_core_tests
+  build_and_report swift build --build-tests
+  compile_strings_if_requested
+  run_and_report swift test --skip-build
 }
 
 parse_options() {
@@ -44,16 +46,17 @@ Options:
 EOF
 }
 
-run_core_tests() {
-  swift build --build-tests &&
-    compile_strings_if_requested &&
-    swift test --skip-build
-}
-
 compile_strings_if_requested() {
   if [[ "$COMPILE_STRINGS" == true ]]; then
-    compile_strings_bundle
+    compile_strings_and_report
   fi
+}
+
+compile_strings_and_report() {
+  echo "▶️ Compiling $TESTS_LABEL strings..."
+  local start=$SECONDS
+  run_quietly compile_strings_bundle
+  echo "✅ Compiled $TESTS_LABEL strings in $(elapsed_since "$start")."
 }
 
 compile_strings_bundle() {
