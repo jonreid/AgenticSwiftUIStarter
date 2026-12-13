@@ -46,9 +46,9 @@ compile_strings_bundle() {
 
 run_core_tests() {
   if [[ "$COMPILE_STRINGS" == true ]]; then
-    swift build --build-tests
-    compile_strings_bundle
-    swift test --skip-build
+    swift build --build-tests &&
+      compile_strings_bundle &&
+      swift test --skip-build
   else
     swift test
   fi
