@@ -10,22 +10,34 @@ main() {
   source scripts/test_reporting.sh
   find_simulator
   build_and_report app_xcodebuild build-for-testing
+  start_sampling_processes
   boot_simulator
-  probe_xcodebuild_stall
   run_and_report app_xcodebuild test-without-building
+  report_process_samples
 }
 
-probe_xcodebuild_stall() {
-  time_probe 'xcodebuild startup' xcodebuild -version
-  time_probe 'destination lookup' xcodebuild -showdestinations -scheme "$SCHEME"
+start_sampling_processes() {
+  PROCESS_SAMPLES=$(mktemp)
+  sample_processes > "$PROCESS_SAMPLES" &
+  SAMPLER_PID=$!
 }
 
-time_probe() {
-  local label=$1
-  shift
-  local start=$SECONDS
-  run_capturing "$@" || true
-  echo "Probe $label took $(elapsed_since "$start")."
+sample_processes() {
+  for _ in {1..30}; do
+    echo "--- $(date +%T) load: $(sysctl -n vm.loadavg)"
+    ps -c -Ao %cpu,rss,comm -r | head -9
+    sleep 10
+  done
+}
+
+report_process_samples() {
+  kill "$SAMPLER_PID" 2> /dev/null || true
+  if [[ -n "${CI:-}" ]]; then
+    echo "::group::Process samples"
+    cat "$PROCESS_SAMPLES"
+    echo "::endgroup::"
+  fi
+  rm -f "$PROCESS_SAMPLES"
 }
 
 find_simulator() {
