@@ -7,7 +7,7 @@ SIMULATOR='iPhone 17'
 ./test_core.sh
 
 TESTS_LABEL='App'
-source "$(dirname "$0")/test_reporting.sh"
+source ./test_reporting.sh
 
 run_app_tests() {
   xcodebuild test \

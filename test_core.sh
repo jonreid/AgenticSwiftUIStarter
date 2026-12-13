@@ -34,7 +34,7 @@ case "${1:-}" in
 esac
 
 TESTS_LABEL='Core'
-source "$(dirname "$0")/test_reporting.sh"
+source ./test_reporting.sh
 
 cd AppNamePlaceholderCore
 
