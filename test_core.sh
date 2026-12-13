@@ -109,7 +109,7 @@ has_warnings() {
 
 report_warnings() {
   print_relevant_output
-  echo "❌ Core tests recorded warnings. Under limited interop, a failing XCTest assertion is only a warning."
+  echo "❌ Core tests recorded warnings. Warnings fail the build."
 }
 
 if ! run_core_tests "${1:-}" > "$TMP_OUTPUT" 2>&1; then
