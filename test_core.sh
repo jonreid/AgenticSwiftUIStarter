@@ -55,7 +55,7 @@ run_core_tests() {
 }
 
 drop_build_output() {
-  awk 'NR==FNR { if (/^Build complete!/) last = FNR; next } FNR > last' "$TMP_OUTPUT" "$TMP_OUTPUT"
+  awk 'NR==FNR { if (/^Build complete!/) last = FNR; next } FNR > last' "$TEST_OUTPUT" "$TEST_OUTPUT"
 }
 
 print_relevant_output() {

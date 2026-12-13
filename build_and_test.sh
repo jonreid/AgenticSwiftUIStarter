@@ -19,7 +19,7 @@ run_app_tests() {
 }
 
 report_failure() {
-  xcbeautify --renderer github-actions < "$TMP_OUTPUT" | grep '^::' || true
+  xcbeautify --renderer github-actions < "$TEST_OUTPUT" | grep '^::' || true
   failure_verdict
 }
 
