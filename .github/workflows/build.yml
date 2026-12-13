@@ -50,7 +50,6 @@ jobs:
         run: |
           xcrun simctl shutdown all
           du -sh "${{ steps.simulator.outputs.device-dir }}"
-          du -d 3 -h "${{ steps.simulator.outputs.device-dir }}/data" | sort -h | tail -25
       - name: Save warmed simulator
         if: steps.restore-simulator.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6
