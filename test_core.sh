@@ -33,10 +33,10 @@ case "${1:-}" in
     ;;
 esac
 
-cd AppNamePlaceholderCore
+TESTS_LABEL='Core'
+source "$(dirname "$0")/test_reporting.sh"
 
-TMP_OUTPUT=$(mktemp)
-trap 'rm -f "$TMP_OUTPUT"' EXIT
+cd AppNamePlaceholderCore
 
 compile_strings_bundle() {
   local bundle
@@ -58,25 +58,6 @@ drop_build_output() {
   awk 'NR==FNR { if (/^Build complete!/) last = FNR; next } FNR > last' "$TMP_OUTPUT" "$TMP_OUTPUT"
 }
 
-count_tests() {
-  awk '
-    /Executed [0-9]+ tests?/ {
-      xctest=$2
-    }
-    match($0, /Test run with [0-9]+ tests?/) {
-      split(substr($0, RSTART, RLENGTH), words, " ")
-      swift=words[4]
-    }
-    END {
-      print xctest+swift+0
-    }
-  ' "$TMP_OUTPUT"
-}
-
-report_passed_tests() {
-  echo "✅ All core tests passed: $(count_tests) tests."
-}
-
 print_relevant_output() {
   local -a noise_patterns
   noise_patterns=(
@@ -94,26 +75,14 @@ print_relevant_output() {
   drop_build_output | grep -Evf <(printf '%s\n' "${noise_patterns[@]}") || true
 }
 
-failure_verdict() {
-  if grep -q "Test run.*failed\|Test Suite.*failed\|recorded an issue" "$TMP_OUTPUT"; then
-    echo "❌ Core tests failed."
-  else
-    echo "❌ Core build failed."
-  fi
-}
-
 report_failure() {
   print_relevant_output
   failure_verdict
 }
 
-has_warnings() {
-  grep -q "recorded a warning" "$TMP_OUTPUT"
-}
-
 report_warnings() {
   print_relevant_output
-  echo "❌ Core tests recorded warnings. Warnings fail the build."
+  warnings_verdict
 }
 
 if ! run_core_tests > "$TMP_OUTPUT" 2>&1; then
