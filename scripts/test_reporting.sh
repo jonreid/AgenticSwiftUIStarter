@@ -30,10 +30,22 @@ elapsed_since() {
 }
 
 run_quietly() {
-  if ! "$@" > "$TEST_OUTPUT" 2>&1; then
+  if ! run_capturing "$@"; then
     report_failure
     exit 1
   fi
+}
+
+run_capturing() {
+  if [[ -z "${CI:-}" ]]; then
+    "$@" > "$TEST_OUTPUT" 2>&1
+    return
+  fi
+  echo "::group::$*"
+  local status=0
+  "$@" 2>&1 | tee "$TEST_OUTPUT" || status=$?
+  echo "::endgroup::"
+  return "$status"
 }
 
 failure_verdict() {
