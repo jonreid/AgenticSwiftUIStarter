@@ -2,13 +2,12 @@
 set -euo pipefail
 
 SCHEME='AppNamePlaceholder'
-DESTINATION='generic/platform=iOS Simulator'
 
 xcodebuild \
   -configuration Release \
   -scheme "$SCHEME" \
   -sdk iphonesimulator \
-  -destination "$DESTINATION" \
+  -destination 'generic/platform=iOS Simulator' \
   -disableAutomaticPackageResolution \
   CODE_SIGNING_ALLOWED='NO' \
   | xcbeautify
