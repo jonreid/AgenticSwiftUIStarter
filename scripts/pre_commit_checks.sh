@@ -9,7 +9,7 @@ main() {
   require_staged_changes "⚠️ Nothing to commit after formatting"
   lint_staged_scripts
   lint_staged_swift
-  ./test_core.sh
+  scripts/test_core.sh
 }
 
 require_tools() {
@@ -51,7 +51,7 @@ lint_staged_scripts() {
 lint_staged_swift() {
   (( ${#staged_swift[@]} )) || return 0
   swiftlint lint --force-exclude --quiet --strict "${staged_swift[@]}"
-  ./cpd.sh
+  scripts/cpd.sh
 }
 
 main "$@"

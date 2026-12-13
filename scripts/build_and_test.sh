@@ -6,8 +6,8 @@ SIMULATOR='iPhone 17'
 TESTS_LABEL='App'
 
 main() {
-  ./test_core.sh
-  source ./test_reporting.sh
+  scripts/test_core.sh
+  source scripts/test_reporting.sh
   build_and_report app_xcodebuild build-for-testing
   run_and_report app_xcodebuild test-without-building
 }

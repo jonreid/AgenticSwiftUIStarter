@@ -31,7 +31,7 @@ install_pre_commit_hook() {
 #!/usr/bin/env bash
 set -euo pipefail
 
-./pre_commit_checks.sh
+scripts/pre_commit_checks.sh
 EOF
   chmod +x "$hook"
   echo "Installed pre-commit hook."

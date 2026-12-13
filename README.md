@@ -18,7 +18,7 @@ Create a repo from this template. Then from the project root:
 `install.sh` does the following:
 
 - Uses Homebrew to install SwiftFormat, SwiftLint, ShellCheck, jscpd, cloc, and xcbeautify.
-- Installs a pre-commit hook that runs `./pre_commit_checks.sh`.
+- Installs a pre-commit hook that runs `scripts/pre_commit_checks.sh`.
 - Does an initial build to resolve package dependencies so that build scripts can skip package resolution.
 
 ## About the Author

@@ -5,7 +5,7 @@ TESTS_LABEL='Core'
 
 main() {
   parse_options "$@"
-  source ./test_reporting.sh
+  source scripts/test_reporting.sh
   cd AppNamePlaceholderCore
   run_and_report run_core_tests
 }
@@ -31,7 +31,7 @@ parse_options() {
 
 usage() {
   cat >&2 <<'EOF'
-Usage: test_core.sh [--strings | -h]
+Usage: scripts/test_core.sh [--strings | -h]
 
 Run the AppNamePlaceholderCore test suite. Output stays small on either success
 or failure.
