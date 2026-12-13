@@ -2,23 +2,16 @@
 set -euo pipefail
 
 SCHEME='AppNamePlaceholder'
-SIMULATOR='iPhone 17'
 TESTS_LABEL='App'
 
 main() {
   scripts/test_core.sh
   source scripts/test_reporting.sh
-  find_simulator
+  source scripts/simulator.sh
+  SIMULATOR_UDID="$(simulator_udid)"
   build_and_report app_xcodebuild build-for-testing
   boot_simulator
   run_and_report app_xcodebuild test-without-building
-}
-
-find_simulator() {
-  if ! SIMULATOR_UDID="$(latest_simulator_udid)"; then
-    echo "❌ No available $SIMULATOR simulator."
-    exit 1
-  fi
 }
 
 boot_simulator() {
@@ -30,13 +23,6 @@ boot_simulator() {
     exit 1
   fi
   echo "Booted $SIMULATOR simulator in $(elapsed_since "$start")."
-}
-
-latest_simulator_udid() {
-  xcrun simctl list devices available \
-    | grep "^ *$SIMULATOR (" \
-    | tail -1 \
-    | grep -oE '[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}'
 }
 
 app_xcodebuild() {
