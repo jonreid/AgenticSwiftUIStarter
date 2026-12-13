@@ -40,7 +40,7 @@ compile_strings_bundle() {
   xcrun xcstringstool compile Sources/AppNamePlaceholderCore/Resources/Localizable.xcstrings --output-directory "$bundle"
 }
 
-build_and_test() {
+run_core_tests() {
   if [[ "${1:-}" == "--strings" ]]; then
     swift build --build-tests
     compile_strings_bundle
@@ -51,11 +51,7 @@ build_and_test() {
 }
 
 drop_build_output() {
-  if grep -q '^Build complete!' "$TMP_OUTPUT"; then
-    awk 'NR==FNR { if (/^Build complete!/) last = FNR; next } FNR > last' "$TMP_OUTPUT" "$TMP_OUTPUT"
-  else
-    cat "$TMP_OUTPUT"
-  fi
+  awk 'NR==FNR { if (/^Build complete!/) last = FNR; next } FNR > last' "$TMP_OUTPUT" "$TMP_OUTPUT"
 }
 
 count_tests() {
@@ -63,14 +59,9 @@ count_tests() {
     /Executed [0-9]+ tests?/ {
       xctest=$2
     }
-    /Test run with [0-9]+ tests?/ {
-      split($0, words, " ")
-      for (i = 1; i <= length(words); i++) {
-        if (words[i] == "with" && words[i+1] ~ /^[0-9]+$/) {
-          swift = words[i+1]
-          break
-        }
-      }
+    match($0, /Test run with [0-9]+ tests?/) {
+      split(substr($0, RSTART, RLENGTH), words, " ")
+      swift=words[4]
     }
     END {
       print xctest+swift+0
@@ -83,8 +74,7 @@ report_passed_tests() {
 }
 
 print_relevant_output() {
-  local pattern
-  local -a noise_patterns grep_args
+  local -a noise_patterns
   noise_patterns=(
     'Suite [A-Z][A-Za-z0-9_]* started\.$'
     'Test ".*" started\.$'
@@ -97,11 +87,7 @@ print_relevant_output() {
     '^[[:space:]]*Executed [0-9]+ tests?, with 0 failures \(0 unexpected\) in .*$'
     "^Test Suite '[A-Z][A-Za-z0-9_. ]*' passed at .*\\.\$"
   )
-  grep_args=()
-  for pattern in "${noise_patterns[@]}"; do
-    grep_args+=(-e "$pattern")
-  done
-  drop_build_output | grep -Ev "${grep_args[@]}" || true
+  drop_build_output | grep -Evf <(printf '%s\n' "${noise_patterns[@]}") || true
 }
 
 failure_verdict() {
@@ -126,13 +112,12 @@ report_warnings() {
   echo "❌ Core tests recorded warnings. Under limited interop, a failing XCTest assertion is only a warning."
 }
 
-if build_and_test "${1:-}" > "$TMP_OUTPUT" 2>&1; then
-  if has_warnings; then
-    report_warnings
-    exit 1
-  fi
-  report_passed_tests
-else
+if ! run_core_tests "${1:-}" > "$TMP_OUTPUT" 2>&1; then
   report_failure
   exit 1
 fi
+if has_warnings; then
+  report_warnings
+  exit 1
+fi
+report_passed_tests
