@@ -21,7 +21,11 @@ case "${1:-}" in
     usage
     exit 0
     ;;
-  --strings|"")
+  --strings)
+    COMPILE_STRINGS=true
+    ;;
+  "")
+    COMPILE_STRINGS=false
     ;;
   *)
     usage
@@ -41,7 +45,7 @@ compile_strings_bundle() {
 }
 
 run_core_tests() {
-  if [[ "${1:-}" == "--strings" ]]; then
+  if [[ "$COMPILE_STRINGS" == true ]]; then
     swift build --build-tests
     compile_strings_bundle
     swift test --skip-build
@@ -112,7 +116,7 @@ report_warnings() {
   echo "❌ Core tests recorded warnings. Warnings fail the build."
 }
 
-if ! run_core_tests "${1:-}" > "$TMP_OUTPUT" 2>&1; then
+if ! run_core_tests > "$TMP_OUTPUT" 2>&1; then
   report_failure
   exit 1
 fi
