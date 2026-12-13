@@ -30,7 +30,8 @@ app_xcodebuild() {
     -sdk iphonesimulator \
     -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" \
     -disableAutomaticPackageResolution \
-    CODE_SIGNING_ALLOWED='NO'
+    CODE_SIGNING_ALLOWED='NO' \
+    ${CI:+-enableCodeCoverage NO COMPILER_INDEX_STORE_ENABLE=NO}
 }
 
 report_failure() {

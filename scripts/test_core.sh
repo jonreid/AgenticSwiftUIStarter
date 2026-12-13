@@ -7,7 +7,7 @@ main() {
   parse_options "$@"
   source scripts/test_reporting.sh
   cd AppNamePlaceholderCore
-  build_and_report swift build --build-tests
+  build_and_report swift build --build-tests ${CI:+--disable-index-store}
   compile_strings_if_requested
   run_and_report swift test --skip-build
 }
