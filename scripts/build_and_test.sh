@@ -11,7 +11,21 @@ main() {
   find_simulator
   build_and_report app_xcodebuild build-for-testing
   boot_simulator
+  probe_xcodebuild_stall
   run_and_report app_xcodebuild test-without-building
+}
+
+probe_xcodebuild_stall() {
+  time_probe 'xcodebuild startup' xcodebuild -version
+  time_probe 'destination lookup' xcodebuild -showdestinations -scheme "$SCHEME"
+}
+
+time_probe() {
+  local label=$1
+  shift
+  local start=$SECONDS
+  run_capturing "$@" || true
+  echo "Probe $label took $(elapsed_since "$start")."
 }
 
 find_simulator() {
