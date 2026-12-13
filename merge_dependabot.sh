@@ -1,8 +1,16 @@
-#!/bin/sh
+#!/usr/bin/env bash
+set -euo pipefail
 
-gh pr merge --auto --rebase "$PR_URL"
+main() {
+  if ! gh pr merge --auto --rebase "$PR_URL"; then
+    explain_token_setup
+  fi
+}
 
-if [ $? -ne 0 ]; then
-  echo 'If you want GitHub to automatically merge pull requests from Dependabot, you need to create a'
-  echo 'personal access token (public_repo) and assign it to Settings -> Secrets -> Dependabot -> GH_ACTION_TOKEN'
-fi
+explain_token_setup() {
+  echo '::warning::Dependabot auto-merge failed. Check that:'
+  echo '- Settings → General → Allow auto-merge is on'
+  echo '- Settings → Secrets and variables → Dependabot → GH_ACTION_TOKEN holds a classic PAT with repo and workflow scopes'
+}
+
+main "$@"
