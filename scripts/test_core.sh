@@ -45,12 +45,14 @@ EOF
 }
 
 run_core_tests() {
+  swift build --build-tests &&
+    compile_strings_if_requested &&
+    swift test --skip-build
+}
+
+compile_strings_if_requested() {
   if [[ "$COMPILE_STRINGS" == true ]]; then
-    swift build --build-tests &&
-      compile_strings_bundle &&
-      swift test --skip-build
-  else
-    swift test
+    compile_strings_bundle
   fi
 }
 
