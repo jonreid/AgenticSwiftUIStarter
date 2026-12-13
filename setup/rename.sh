@@ -32,10 +32,25 @@ git grep -lI "$OLD" -- . ":!$self" | while IFS= read -r file; do
   sed -i '' "s/$OLD/$NEW/g" "$file"
 done
 
-git ls-files | grep "$OLD" | while IFS= read -r file; do
-  new="${file//$OLD/$NEW}"
-  mkdir -p "$(dirname "$new")"
-  git mv "$file" "$new"
+shallowest_path_with_old_name() {
+  git ls-files | awk -F/ -v old="$OLD" '
+    found { next }
+    {
+      for (i = 1; i <= NF; i++) {
+        if (index($i, old)) {
+          path = $1
+          for (j = 2; j <= i; j++) path = path "/" $j
+          print path
+          found = 1
+          next
+        }
+      }
+    }
+  '
+}
+
+while old_path=$(shallowest_path_with_old_name) && [[ -n "$old_path" ]]; do
+  git mv "$old_path" "${old_path//$OLD/$NEW}"
 done
 
 rm -rf "${NEW}Core/.build"
