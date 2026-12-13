@@ -3,6 +3,5 @@ import Testing
 
 struct PlaceholderTests {
     @Test
-    func `success`() async throws {
-    }
+    func `success`() async throws {}
 }

@@ -11,19 +11,19 @@ let package = Package(
     products: [
         .library(
             name: "AppNamePlaceholderCore",
-            targets: ["AppNamePlaceholderCore"]
+            targets: ["AppNamePlaceholderCore"],
         ),
     ],
     dependencies: [
     ],
     targets: [
         .target(
-            name: "AppNamePlaceholderCore"
+            name: "AppNamePlaceholderCore",
         ),
         .testTarget(
             name: "AppNamePlaceholderCoreTests",
-            dependencies: ["AppNamePlaceholderCore"]
+            dependencies: ["AppNamePlaceholderCore"],
         ),
     ],
-    swiftLanguageModes: [.v6]
+    swiftLanguageModes: [.v6],
 )
