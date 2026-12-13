@@ -3,7 +3,7 @@ TEST_OUTPUT=$(mktemp)
 trap 'rm -f "$TEST_OUTPUT"' EXIT
 
 run_and_report() {
-  echo "▶️ Running $TESTS_LABEL tests..."
+  echo "Running $TESTS_LABEL tests..."
   local start=$SECONDS
   run_quietly "$@"
   if has_warnings; then
@@ -14,10 +14,10 @@ run_and_report() {
 }
 
 build_and_report() {
-  echo "▶️ Building $TESTS_LABEL tests..."
+  echo "Building $TESTS_LABEL tests..."
   local start=$SECONDS
   run_quietly "$@"
-  echo "✅ Built $TESTS_LABEL tests in $(elapsed_since "$start")."
+  echo "Built $TESTS_LABEL tests in $(elapsed_since "$start")."
 }
 
 elapsed_since() {
