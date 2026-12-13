@@ -45,12 +45,16 @@ report_failure() {
   failure_verdict
 }
 
+print_warnings() {
+  grep "recorded a warning" "$TMP_OUTPUT"
+}
+
 has_warnings() {
-  grep -q "recorded a warning" "$TMP_OUTPUT"
+  print_warnings > /dev/null
 }
 
 report_warnings() {
-  grep "recorded a warning" "$TMP_OUTPUT"
+  print_warnings
   echo "❌ App tests recorded warnings. Warnings fail the build."
 }
 
