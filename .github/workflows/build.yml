@@ -18,8 +18,23 @@ env:
   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
 
 jobs:
-  build-and-test:
-    name: Build and test
+  test-core:
+    name: Test Core
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: List runner info
+        run: sw_vers && arch
+      - name: List available Xcode versions
+        run: ls /Applications | grep Xcode
+      - name: Show current version of Xcode
+        run: xcodebuild -version
+      - name: Test Core
+        run: scripts/test_core.sh
+
+  test-app:
+    name: Test App
     runs-on: xcode-27
     timeout-minutes: 30
     steps:
@@ -41,8 +56,8 @@ jobs:
         with:
           path: ${{ steps.simulator.outputs.device-dir }}
           key: simulator-${{ steps.simulator.outputs.image-version }}-${{ steps.simulator.outputs.device-dir }}
-      - name: Build and test
-        run: scripts/build_and_test.sh
+      - name: Test App
+        run: scripts/test_app.sh
       - name: Shut down simulator for caching
         if: steps.restore-simulator.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main'
         run: xcrun simctl shutdown all
@@ -69,7 +84,7 @@ jobs:
         run: scripts/build_release.sh
 
   auto-merge:
-    needs: [build-and-test, build-release]
+    needs: [test-core, test-app, build-release]
     runs-on: ubuntu-latest
     steps:
       - name: Check out repo
