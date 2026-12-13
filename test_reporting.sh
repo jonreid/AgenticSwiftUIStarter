@@ -1,0 +1,41 @@
+TMP_OUTPUT=$(mktemp)
+trap 'rm -f "$TMP_OUTPUT"' EXIT
+
+count_tests() {
+  awk '
+    /Executed [0-9]+ tests?/ {
+      xctest=$2
+    }
+    match($0, /Test run with [0-9]+ tests?/) {
+      split(substr($0, RSTART, RLENGTH), words, " ")
+      swift=words[4]
+    }
+    END {
+      print xctest+swift+0
+    }
+  ' "$TMP_OUTPUT"
+}
+
+report_passed_tests() {
+  echo "✅ All $TESTS_LABEL tests passed: $(count_tests) tests."
+}
+
+failure_verdict() {
+  if grep -q "Test run.*failed\|Test Suite.*failed\|recorded an issue" "$TMP_OUTPUT"; then
+    echo "❌ $TESTS_LABEL tests failed."
+  else
+    echo "❌ $TESTS_LABEL build failed."
+  fi
+}
+
+print_warnings() {
+  grep "recorded a warning" "$TMP_OUTPUT"
+}
+
+has_warnings() {
+  print_warnings > /dev/null
+}
+
+warnings_verdict() {
+  echo "❌ $TESTS_LABEL tests recorded warnings. Warnings fail the build."
+}
