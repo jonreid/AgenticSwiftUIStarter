@@ -10,19 +10,22 @@ done
 
 staged_files=$(git diff --cached --name-only)
 [[ -z "$staged_files" ]] && echo "Nothing staged to commit" && exit 1
-staged_swift=$(git diff --cached --name-only --diff-filter=d -- '*.swift' | grep -v '/ThirdParty/' || true)
+staged_swift=()
+while IFS= read -r file; do
+    staged_swift+=("$file")
+done < <(git diff --cached --name-only --diff-filter=d -- '*.swift' | grep -v '/ThirdParty/' || true)
 
-if [[ -n "$staged_swift" ]]; then
-    swiftlint lint --fix --force-exclude --quiet $staged_swift
-    swiftformat $staged_swift
-    git add -- $staged_swift
+if (( ${#staged_swift[@]} )); then
+    swiftlint lint --fix --force-exclude --quiet "${staged_swift[@]}"
+    swiftformat "${staged_swift[@]}"
+    git add -- "${staged_swift[@]}"
 fi
 if git diff --cached --quiet; then
     echo "⚠️ Nothing to commit after formatting"
     exit 1
 fi
-if [[ -n "$staged_swift" ]]; then
-    swiftlint lint --force-exclude --quiet --strict $staged_swift
+if (( ${#staged_swift[@]} )); then
+    swiftlint lint --force-exclude --quiet --strict "${staged_swift[@]}"
     ./cpd.sh
 fi
 ./build_release.sh
