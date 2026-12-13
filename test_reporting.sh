@@ -3,6 +3,7 @@ TEST_OUTPUT=$(mktemp)
 trap 'rm -f "$TEST_OUTPUT"' EXIT
 
 run_and_report() {
+  echo "▶️ Running $TESTS_LABEL tests..."
   if ! "$@" > "$TEST_OUTPUT" 2>&1; then
     report_failure
     exit 1
