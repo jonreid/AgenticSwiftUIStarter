@@ -1,5 +1,17 @@
-TMP_OUTPUT=$(mktemp)
-trap 'rm -f "$TMP_OUTPUT"' EXIT
+TEST_OUTPUT=$(mktemp)
+trap 'rm -f "$TEST_OUTPUT"' EXIT
+
+run_and_report() {
+  if ! "$@" > "$TEST_OUTPUT" 2>&1; then
+    report_failure
+    exit 1
+  fi
+  if has_warnings; then
+    report_warnings
+    exit 1
+  fi
+  passed_verdict
+}
 
 count_tests() {
   awk '
@@ -13,15 +25,15 @@ count_tests() {
     END {
       print xctest+swift+0
     }
-  ' "$TMP_OUTPUT"
+  ' "$TEST_OUTPUT"
 }
 
-report_passed_tests() {
+passed_verdict() {
   echo "✅ All $TESTS_LABEL tests passed: $(count_tests) tests."
 }
 
 failure_verdict() {
-  if grep -q "Test run.*failed\|Test Suite.*failed\|recorded an issue" "$TMP_OUTPUT"; then
+  if grep -q "Test run.*failed\|Test Suite.*failed\|recorded an issue" "$TEST_OUTPUT"; then
     echo "❌ $TESTS_LABEL tests failed."
   else
     echo "❌ $TESTS_LABEL build failed."
@@ -29,7 +41,7 @@ failure_verdict() {
 }
 
 print_warnings() {
-  grep "recorded a warning" "$TMP_OUTPUT"
+  grep "recorded a warning" "$TEST_OUTPUT"
 }
 
 has_warnings() {
@@ -38,16 +50,4 @@ has_warnings() {
 
 warnings_verdict() {
   echo "❌ $TESTS_LABEL tests recorded warnings. Warnings fail the build."
-}
-
-run_and_report() {
-  if ! "$@" > "$TMP_OUTPUT" 2>&1; then
-    report_failure
-    exit 1
-  fi
-  if has_warnings; then
-    report_warnings
-    exit 1
-  fi
-  report_passed_tests
 }
