@@ -9,9 +9,8 @@ main() {
   scripts/test_core.sh
   source scripts/test_reporting.sh
   find_simulator
-  start_booting_simulator
   build_and_report app_xcodebuild build-for-testing
-  await_simulator
+  boot_simulator
   run_and_report app_xcodebuild test-without-building
 }
 
@@ -22,20 +21,15 @@ find_simulator() {
   fi
 }
 
-start_booting_simulator() {
-  echo "Booting $SIMULATOR simulator in background..."
-  xcrun simctl boot "$SIMULATOR_UDID" > /dev/null 2>&1 &
-}
-
-await_simulator() {
-  echo "Waiting for $SIMULATOR simulator..."
+boot_simulator() {
+  echo "Booting $SIMULATOR simulator..."
   local start=$SECONDS
   if ! run_capturing xcrun simctl bootstatus "$SIMULATOR_UDID" -b -d; then
     cat "$TEST_OUTPUT"
     echo "❌ $SIMULATOR simulator failed to boot."
     exit 1
   fi
-  echo "$SIMULATOR simulator ready after $(elapsed_since "$start")."
+  echo "Booted $SIMULATOR simulator in $(elapsed_since "$start")."
 }
 
 latest_simulator_udid() {
