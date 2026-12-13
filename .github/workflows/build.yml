@@ -25,13 +25,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: List runner info
-        run: sw_vers && arch && sysctl -n hw.ncpu hw.memsize
+        run: sw_vers && arch
       - name: List available Xcode versions
         run: ls /Applications | grep Xcode
       - name: Show current version of Xcode
         run: xcodebuild -version
-      - name: List simulator runtimes
-        run: xcrun simctl list runtimes
       - name: Find simulator
         id: simulator
         run: |
@@ -47,9 +45,7 @@ jobs:
         run: scripts/build_and_test.sh
       - name: Shut down simulator for caching
         if: steps.restore-simulator.outputs.cache-hit != 'true'
-        run: |
-          xcrun simctl shutdown all
-          du -sh "${{ steps.simulator.outputs.device-dir }}"
+        run: xcrun simctl shutdown all
       - name: Save warmed simulator
         if: steps.restore-simulator.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6
@@ -64,7 +60,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: List runner info
-        run: sw_vers && arch && sysctl -n hw.ncpu hw.memsize
+        run: sw_vers && arch
       - name: List available Xcode versions
         run: ls /Applications | grep Xcode
       - name: Show current version of Xcode
