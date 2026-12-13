@@ -60,9 +60,8 @@ drop_build_output() {
 
 count_tests() {
   awk '
-    /Executed [0-9]+ tests?/ && !xctest_counted {
+    /Executed [0-9]+ tests?/ {
       xctest=$2
-      xctest_counted=1
     }
     /Test run with [0-9]+ tests?/ {
       split($0, words, " ")
