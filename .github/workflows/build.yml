@@ -32,8 +32,30 @@ jobs:
         run: xcodebuild -version
       - name: List simulator runtimes
         run: xcrun simctl list runtimes
+      - name: Find simulator
+        id: simulator
+        run: |
+          echo "device-dir=$(.github/scripts/simulator_device_dir.sh)" >> "$GITHUB_OUTPUT"
+          echo "image-version=$ImageVersion" >> "$GITHUB_OUTPUT"
+      - name: Restore warmed simulator
+        id: restore-simulator
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ steps.simulator.outputs.device-dir }}
+          key: simulator-${{ steps.simulator.outputs.image-version }}-${{ steps.simulator.outputs.device-dir }}
       - name: Build and test
         run: scripts/build_and_test.sh
+      - name: Shut down simulator for caching
+        if: steps.restore-simulator.outputs.cache-hit != 'true'
+        run: |
+          xcrun simctl shutdown all
+          du -sh "${{ steps.simulator.outputs.device-dir }}"
+      - name: Save warmed simulator
+        if: steps.restore-simulator.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ steps.simulator.outputs.device-dir }}
+          key: ${{ steps.restore-simulator.outputs.cache-primary-key }}
 
   build-release:
     name: Build release
