@@ -1,6 +1,34 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+TESTS_LABEL='Core'
+
+main() {
+  parse_options "$@"
+  source ./test_reporting.sh
+  cd AppNamePlaceholderCore
+  run_and_report run_core_tests
+}
+
+parse_options() {
+  case "${1:-}" in
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    --strings)
+      COMPILE_STRINGS=true
+      ;;
+    "")
+      COMPILE_STRINGS=false
+      ;;
+    *)
+      usage
+      exit 1
+      ;;
+  esac
+}
+
 usage() {
   cat >&2 <<'EOF'
 Usage: test_core.sh [--strings | -h]
@@ -16,34 +44,6 @@ Options:
 EOF
 }
 
-case "${1:-}" in
-  -h|--help)
-    usage
-    exit 0
-    ;;
-  --strings)
-    COMPILE_STRINGS=true
-    ;;
-  "")
-    COMPILE_STRINGS=false
-    ;;
-  *)
-    usage
-    exit 1
-    ;;
-esac
-
-TESTS_LABEL='Core'
-source ./test_reporting.sh
-
-cd AppNamePlaceholderCore
-
-compile_strings_bundle() {
-  local bundle
-  bundle="$(swift build --show-bin-path)/AppNamePlaceholderCore_AppNamePlaceholderCore.bundle"
-  xcrun xcstringstool compile Sources/AppNamePlaceholderCore/Resources/Localizable.xcstrings --output-directory "$bundle"
-}
-
 run_core_tests() {
   if [[ "$COMPILE_STRINGS" == true ]]; then
     swift build --build-tests &&
@@ -54,8 +54,20 @@ run_core_tests() {
   fi
 }
 
-drop_build_output() {
-  awk 'NR==FNR { if (/^Build complete!/) last = FNR; next } FNR > last' "$TEST_OUTPUT" "$TEST_OUTPUT"
+compile_strings_bundle() {
+  local bundle
+  bundle="$(swift build --show-bin-path)/AppNamePlaceholderCore_AppNamePlaceholderCore.bundle"
+  xcrun xcstringstool compile Sources/AppNamePlaceholderCore/Resources/Localizable.xcstrings --output-directory "$bundle"
+}
+
+report_failure() {
+  print_relevant_output
+  failure_verdict
+}
+
+report_warnings() {
+  print_relevant_output
+  warnings_verdict
 }
 
 print_relevant_output() {
@@ -75,14 +87,8 @@ print_relevant_output() {
   drop_build_output | grep -Evf <(printf '%s\n' "${noise_patterns[@]}") || true
 }
 
-report_failure() {
-  print_relevant_output
-  failure_verdict
+drop_build_output() {
+  awk 'NR==FNR { if (/^Build complete!/) last = FNR; next } FNR > last' "$TEST_OUTPUT" "$TEST_OUTPUT"
 }
 
-report_warnings() {
-  print_relevant_output
-  warnings_verdict
-}
-
-run_and_report run_core_tests
+main "$@"
