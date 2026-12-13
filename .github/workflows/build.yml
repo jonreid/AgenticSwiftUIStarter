@@ -98,14 +98,14 @@ jobs:
 
   auto-merge:
     needs: [test-core, test-app, build-release]
+    if: |
+      github.actor == 'dependabot[bot]' &&
+      github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Check out repo
         uses: actions/checkout@v7
       - name: auto-merge
-        if: |
-          github.actor == 'dependabot[bot]' &&
-          github.event_name == 'pull_request'
         run: |
           .github/scripts/merge_dependabot.sh
         env:
