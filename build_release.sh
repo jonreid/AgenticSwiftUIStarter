@@ -10,4 +10,4 @@ xcodebuild \
   -destination 'generic/platform=iOS Simulator' \
   -disableAutomaticPackageResolution \
   CODE_SIGNING_ALLOWED='NO' \
-  | xcbeautify
+  | xcbeautify --quiet --disable-logging
