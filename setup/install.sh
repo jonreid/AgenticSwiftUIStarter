@@ -27,4 +27,4 @@ echo "Installed pre-commit hook."
 
 echo "Resolving Swift package dependencies..."
 ( cd "$repo_root" && xcodebuild -resolvePackageDependencies >/dev/null )
-echo "Resolved Package.resolved (build_release.sh skips resolution)."
+echo "Resolved Package.resolved (build scripts skip resolution)."

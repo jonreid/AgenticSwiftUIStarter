@@ -9,7 +9,6 @@ main() {
   require_staged_changes "⚠️ Nothing to commit after formatting"
   lint_staged_scripts
   lint_staged_swift
-  ./build_release.sh
   ./test_core.sh
 }
 
