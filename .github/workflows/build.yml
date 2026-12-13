@@ -29,6 +29,7 @@ permissions:
 
 env:
   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+  SOURCE_PACKAGES_DIR: ${{ github.workspace }}/SourcePackages
 
 jobs:
   test-core:
@@ -69,8 +70,21 @@ jobs:
         with:
           path: ${{ steps.simulator.outputs.device-dir }}
           key: simulator-${{ steps.simulator.outputs.image-version }}-${{ steps.simulator.outputs.device-dir }}
+      - name: Restore Swift packages
+        id: restore-packages
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ env.SOURCE_PACKAGES_DIR }}
+          key: spm-${{ hashFiles('**/Package.resolved') }}
+          restore-keys: spm-
       - name: Test App
         run: scripts/test_app.sh
+      - name: Save Swift packages
+        if: steps.restore-packages.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ env.SOURCE_PACKAGES_DIR }}
+          key: ${{ steps.restore-packages.outputs.cache-primary-key }}
       - name: Shut down simulator for caching
         if: steps.restore-simulator.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main'
         run: xcrun simctl shutdown all
@@ -93,6 +107,12 @@ jobs:
         run: ls /Applications | grep Xcode
       - name: Show current version of Xcode
         run: xcodebuild -version
+      - name: Restore Swift packages
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ env.SOURCE_PACKAGES_DIR }}
+          key: spm-${{ hashFiles('**/Package.resolved') }}
+          restore-keys: spm-
       - name: Build release
         run: scripts/build_release.sh
 
