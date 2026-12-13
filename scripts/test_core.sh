@@ -53,10 +53,10 @@ compile_strings_if_requested() {
 }
 
 compile_strings_and_report() {
-  echo "▶️ Compiling $TESTS_LABEL strings..."
+  echo "Compiling $TESTS_LABEL strings..."
   local start=$SECONDS
   run_quietly compile_strings_bundle
-  echo "✅ Compiled $TESTS_LABEL strings in $(elapsed_since "$start")."
+  echo "Compiled $TESTS_LABEL strings in $(elapsed_since "$start")."
 }
 
 compile_strings_bundle() {
