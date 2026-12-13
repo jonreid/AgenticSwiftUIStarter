@@ -8,11 +8,12 @@ TESTS_LABEL='App'
 main() {
   ./test_core.sh
   source ./test_reporting.sh
-  run_and_report run_app_tests
+  build_and_report app_xcodebuild build-for-testing
+  run_and_report app_xcodebuild test-without-building
 }
 
-run_app_tests() {
-  xcodebuild test \
+app_xcodebuild() {
+  xcodebuild "$1" \
     -scheme "$SCHEME" \
     -sdk iphonesimulator \
     -destination "platform=iOS Simulator,OS=latest,name=$SIMULATOR" \

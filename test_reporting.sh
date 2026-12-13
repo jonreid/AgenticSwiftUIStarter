@@ -4,15 +4,36 @@ trap 'rm -f "$TEST_OUTPUT"' EXIT
 
 run_and_report() {
   echo "▶️ Running $TESTS_LABEL tests..."
-  if ! "$@" > "$TEST_OUTPUT" 2>&1; then
-    report_failure
-    exit 1
-  fi
+  local start=$SECONDS
+  run_quietly "$@"
   if has_warnings; then
     report_warnings
     exit 1
   fi
-  passed_verdict
+  passed_verdict "$(elapsed_since "$start")"
+}
+
+build_and_report() {
+  echo "▶️ Building $TESTS_LABEL tests..."
+  local start=$SECONDS
+  run_quietly "$@"
+  echo "✅ Built $TESTS_LABEL tests in $(elapsed_since "$start")."
+}
+
+elapsed_since() {
+  local seconds=$((SECONDS - $1))
+  if ((seconds < 60)); then
+    echo "${seconds}s"
+  else
+    echo "$((seconds / 60))m $((seconds % 60))s"
+  fi
+}
+
+run_quietly() {
+  if ! "$@" > "$TEST_OUTPUT" 2>&1; then
+    report_failure
+    exit 1
+  fi
 }
 
 failure_verdict() {
@@ -36,7 +57,7 @@ warnings_verdict() {
 }
 
 passed_verdict() {
-  echo "✅ All $TESTS_LABEL tests passed: $(count_tests) tests."
+  echo "✅ All $TESTS_LABEL tests passed: $(count_tests) tests in $1."
 }
 
 count_tests() {
