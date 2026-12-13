@@ -8,12 +8,13 @@ usage() {
 
 mode="${1:-prod}"
 paths=(.)
+exclude_dirs="build,.build,DerivedData,ThirdParty,vendor"
 
 case "$mode" in
-  prod) exclude_dirs="build,.build,DerivedData,AppNamePlaceholderTests,Tests,ThirdParty,vendor" ;;
-  test) paths=(AppNamePlaceholderTests AppNamePlaceholderCore/Tests); exclude_dirs="build,.build,DerivedData,ThirdParty,vendor" ;;
-  all)  exclude_dirs="build,.build,DerivedData,ThirdParty,vendor" ;;
-  *)    usage ;;
+  prod) exclude_dirs+=",AppNamePlaceholderTests,Tests" ;;
+  test) paths=(AppNamePlaceholderTests AppNamePlaceholderCore/Tests) ;;
+  all) ;;
+  *) usage ;;
 esac
 
 cloc "${paths[@]}" --include-lang=Swift --exclude-dir="$exclude_dirs" | tail -3
