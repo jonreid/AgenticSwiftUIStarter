@@ -28,12 +28,4 @@ report_warnings() {
   warnings_verdict
 }
 
-if ! run_app_tests > "$TMP_OUTPUT" 2>&1; then
-  report_failure
-  exit 1
-fi
-if has_warnings; then
-  report_warnings
-  exit 1
-fi
-report_passed_tests
+run_and_report run_app_tests
