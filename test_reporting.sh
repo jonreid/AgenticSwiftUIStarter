@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 TEST_OUTPUT=$(mktemp)
 trap 'rm -f "$TEST_OUTPUT"' EXIT
 
