@@ -2,7 +2,7 @@
 set -euo pipefail
 
 SCHEME='AppNamePlaceholder'
-DESTINATION='platform=iOS Simulator,OS=latest,name=iPhone 17'
+SIMULATOR='iPhone 17'
 
 ./test_core.sh
 
@@ -10,7 +10,12 @@ TESTS_LABEL='App'
 source "$(dirname "$0")/test_reporting.sh"
 
 run_app_tests() {
-  xcodebuild test -scheme "$SCHEME" -sdk iphonesimulator -destination "$DESTINATION" -disableAutomaticPackageResolution CODE_SIGNING_ALLOWED='NO'
+  xcodebuild test \
+    -scheme "$SCHEME" \
+    -sdk iphonesimulator \
+    -destination "platform=iOS Simulator,OS=latest,name=$SIMULATOR" \
+    -disableAutomaticPackageResolution \
+    CODE_SIGNING_ALLOWED='NO'
 }
 
 report_failure() {
