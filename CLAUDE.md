@@ -25,7 +25,7 @@ Before other Xcode MCP tools, open project with `XcodeOpenWorkspace` unless `Xco
 ## Appearance
 
 - Give each screen a `#Preview` per distinct state, named by state, like "Empty", "Loaded" and "Error".
-- After changing a view, render each preview of its screen with `RenderPreview` three ways: Light Appearance, Dark Appearance, and AX 5 Dynamic Type. Done when no snapshot shows clipping, overlap or poor contrast.
+- After changing a view, render each preview of its screen with `RenderPreview` three ways: Light Appearance, Dark Appearance, and AX 5 Dynamic Type. Done when no snapshot shows clipping or overlap, and color pairs meet WCAG AA contrast.
 
 ## Committing
 
