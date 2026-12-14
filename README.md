@@ -21,6 +21,11 @@ Create a repo from this template. Then from the project root:
 - Installs a pre-commit hook that runs `scripts/pre_commit_checks.sh`.
 - Does an initial build to resolve package dependencies so that build scripts can skip package resolution.
 
+Agents use Xcode's MCP server to open the project in Xcode and run app tests. To let them:
+
+1. In Xcode > Settings > Intelligence, set “Allow External Agents to Use Xcode Tools” to Always.
+2. The first time you launch `claude` in the project, approve the `xcode` MCP server.
+
 ## About the Author
 
 Jon Reid is the author of _[iOS Unit Testing by Example](https://iosunittestingbyexample.com)._  
