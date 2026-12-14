@@ -11,12 +11,21 @@
 - Core text goes in Core's `Localizable.xcstrings` under snake_case key. Look up with `localizedString(key, args...)` so Core tests can check it.
 - View literals go in app's `Localizable.xcstrings`, keyed by English text.
 
+## Xcode MCP
+
+Before other Xcode MCP tools, open project with `XcodeOpenWorkspace` unless `XcodeListWorkspaces` shows it.
+
 ## Tests
 
-- Test behavior in Core. App tests check only what depends on SwiftUI: what view shows for given state, user actions it passes on, styling, and SwiftUI types like Layout and ButtonStyle.
+- Test behavior in Core. App tests check only what depends on SwiftUI: what view shows and enables for each state, styling that carries meaning (like red delete button, or count turning red near its limit), user actions it passes on, and SwiftUI conformances like custom Layout, ButtonStyle or ViewModifier.
 - Core: run `scripts/test_core.sh` from project root. Add `--strings` after changing Core's `Localizable.xcstrings`.
-- App: run with Xcode MCP `RunAllTests`, or `RunSomeTests` for a few. If project isn't open (`XcodeListWorkspaces`), open it with `XcodeOpenWorkspace`.
+- App: run with Xcode MCP `RunAllTests`, or `RunSomeTests` for a few.
 - Use Swift Testing unless test needs ViewInspector or ApprovalTests (XCTest only).
+
+## Appearance
+
+- Give each screen a `#Preview` per distinct state, named by state, like "Empty", "Loaded" and "Error".
+- After changing a view, render each preview of its screen with `RenderPreview` three ways: Light Appearance, Dark Appearance, and AX 5 Dynamic Type. Done when no snapshot shows clipping, overlap or poor contrast.
 
 ## Committing
 
