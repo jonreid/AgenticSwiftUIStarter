@@ -26,6 +26,10 @@ Agents use Xcode's MCP server to open the project in Xcode and run app tests. To
 1. In Xcode > Settings > Intelligence, set “Allow External Agents to Use Xcode Tools” to Always.
 2. The first time you launch `claude` in the project, approve the `xcode` MCP server.
 
+## License
+
+Use, copy, modify, and distribute this template for any purpose, with no attribution required. Your project's license is yours to choose. Files with their own license header keep that license. The template is provided as is, without warranty of any kind.
+
 ## About the Author
 
 Jon Reid is the author of _[iOS Unit Testing by Example](https://iosunittestingbyexample.com)._  
