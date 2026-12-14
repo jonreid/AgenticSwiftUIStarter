@@ -1,4 +1,6 @@
 {
+  "minLines": 15,
+  "threshold": 0,
   "reporters": ["console"],
   "ignore": ["**/.git", "**/AppNamePlaceholderCore/.build/**"],
   "gitignore": true,
