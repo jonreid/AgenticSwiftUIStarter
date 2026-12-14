@@ -9,6 +9,6 @@ xcodebuild \
   -sdk iphonesimulator \
   -destination 'generic/platform=iOS Simulator' \
   -disableAutomaticPackageResolution \
-  ${SOURCE_PACKAGES_DIR:+-clonedSourcePackagesDirPath "$SOURCE_PACKAGES_DIR" -skipPackageUpdates} \
+  ${SOURCE_PACKAGES_DIR:+-clonedSourcePackagesDirPath "$SOURCE_PACKAGES_DIR"} \
   CODE_SIGNING_ALLOWED='NO' \
   | xcbeautify --quiet --disable-logging

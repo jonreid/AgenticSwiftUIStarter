@@ -30,7 +30,7 @@ app_xcodebuild() {
     -sdk iphonesimulator \
     -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" \
     -disableAutomaticPackageResolution \
-    ${SOURCE_PACKAGES_DIR:+-clonedSourcePackagesDirPath "$SOURCE_PACKAGES_DIR" -skipPackageUpdates} \
+    ${SOURCE_PACKAGES_DIR:+-clonedSourcePackagesDirPath "$SOURCE_PACKAGES_DIR"} \
     CODE_SIGNING_ALLOWED='NO' \
     ${CI:+-enableCodeCoverage NO COMPILER_INDEX_STORE_ENABLE=NO}
 }
