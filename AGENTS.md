@@ -29,4 +29,4 @@ Before other Xcode MCP tools, open project with `XcodeOpenWorkspace` unless `Xco
 
 ## Committing
 
-Let pre-commit hook (`scripts/pre_commit_checks.sh`) format, lint and run Core tests: commit as soon as change is ready.
+Pre-commit hook (`scripts/pre_commit_checks.sh`) formats, lints and runs Core tests.
