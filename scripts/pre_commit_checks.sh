@@ -3,10 +3,8 @@ set -euo pipefail
 
 main() {
   require_tools swiftformat swiftlint shellcheck
-  require_staged_changes "Nothing staged to commit"
   collect_staged_swift
   format_staged_swift
-  require_staged_changes "⚠️ Nothing to commit after formatting"
   lint_staged_scripts
   lint_staged_swift
   scripts/test_core.sh
@@ -42,6 +40,7 @@ format_staged_swift() {
   swiftlint lint --fix --force-exclude --quiet "${staged_swift[@]}"
   swiftformat "${staged_swift[@]}"
   git add -- "${staged_swift[@]}"
+  require_staged_changes "⚠️ Nothing to commit after formatting"
 }
 
 lint_staged_scripts() {
