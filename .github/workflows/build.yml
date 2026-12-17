@@ -45,7 +45,7 @@ jobs:
       - name: Show current version of Xcode
         run: xcodebuild -version
       - name: Test Core
-        run: scripts/test_core.sh --strings
+        run: scripts/test_core.sh
 
   test-app:
     name: Test App
