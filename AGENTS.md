@@ -23,7 +23,7 @@ Before other Xcode MCP tools, open project with `XcodeOpenWorkspace` unless `Xco
 ## Tests
 
 - Test behavior in Core. App tests check only what depends on SwiftUI: what view shows and enables for each state, styling that carries meaning (like red delete button, or count turning red near its limit), user actions it passes on, and SwiftUI conformances like custom Layout, ButtonStyle or ViewModifier.
-- Core: run `scripts/test_core.sh` from project root. Add `--strings` after changing Core's `Localizable.xcstrings`.
+- Core: run `scripts/test_core.sh` from project root.
 - App: run with Xcode MCP `RunAllTests`, or `RunSomeTests` for a few.
 - Use Swift Testing unless test needs ViewInspector or ApprovalTests (XCTest only).
 
