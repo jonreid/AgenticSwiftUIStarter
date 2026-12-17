@@ -1,5 +1,10 @@
 # AppNamePlaceholder
 
+## Domain language
+
+- Read docs/glossary.md before domain work; use its terms in names, tests, prompts, commits
+- When a new domain term emerges or a term's meaning shifts, propose a glossary entry
+
 ## Where code goes
 
 - Put logic, view models, networking and persistence in `AppNamePlaceholderCore` package, where tests run in seconds.
