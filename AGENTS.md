@@ -13,7 +13,8 @@
 
 ## Localization
 
-- Core text goes in Core's `Localizable.xcstrings` under snake_case key. Look up with `localizedString(key, args...)` so Core tests can check it.
+- Core text goes in Core's `Localizable.xcstrings` under camelCase key matching its generated symbol. Look up with `String(localized: .symbolName(args))` so Core tests can check it.
+- Use positioned placeholders (`%1$@ … %2$@`) when 2+ arguments, `%lld` for integers.
 - View literals go in app's `Localizable.xcstrings`, keyed by English text.
 
 ## Xcode MCP
