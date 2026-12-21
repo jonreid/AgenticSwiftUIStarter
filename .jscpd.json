@@ -2,6 +2,7 @@
   "threshold": 0,
   "reporters": ["console"],
   "ignore": ["**/.git", "**/AppNamePlaceholderCore/.build/**", "**/ThirdParty/**", "**/AppNamePlaceholderTests/**", "**/AppNamePlaceholderCore/Tests/**"],
+  "ignorePattern": ["(?ms)^#Preview.*?^\\}"],
   "gitignore": true,
   "format": ["swift"]
 }
