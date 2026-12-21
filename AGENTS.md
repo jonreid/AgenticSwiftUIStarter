@@ -14,7 +14,7 @@
 ## Localization
 
 - Core text goes in Core's `Localizable.xcstrings` under camelCase key matching its generated symbol. Look up with `String(localized: .symbolName(args))` so Core tests can check it.
-- Use positioned placeholders (`%1$@ … %2$@`) when 2+ arguments, `%lld` for integers.
+- Use positioned placeholders (`%1$@ … %2$@`) when 2+ arguments, `%lld` for integers (`%d` generates `Int32`).
 - View literals go in app's `Localizable.xcstrings`, keyed by English text.
 
 ## Xcode MCP
