@@ -12,7 +12,6 @@ on:
       - '.jscpd*.json'
       - '.habit-hooks/**'
       - '.claude/**'
-      - 'scripts/cloc.sh'
       - 'scripts/check_smells.sh'
       - 'scripts/pre_commit_checks.sh'
       - 'setup/**'

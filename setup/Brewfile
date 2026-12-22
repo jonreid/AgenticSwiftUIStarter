@@ -1,7 +1,6 @@
 brew "swiftformat"
 brew "swiftlint"
 brew "jscpd"
-brew "cloc"
 brew "xcbeautify"
 brew "shellcheck"
 brew "habit-hooks/tap/habit-hooks"
