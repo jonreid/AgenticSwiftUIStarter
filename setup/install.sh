@@ -26,6 +26,7 @@ install_git_hooks() {
     return 0
   fi
   install_git_hook pre-commit scripts/pre_commit_checks.sh
+  install_git_hook post-commit scripts/post_commit_checks.sh
   install_git_hook pre-push scripts/check_smells.sh
 }
 
