@@ -35,4 +35,6 @@ Before other Xcode MCP tools, open project with `XcodeOpenWorkspace` unless `Xco
 
 ## Committing
 
-Pre-commit hook (`scripts/pre_commit_checks.sh`) formats, lints and runs Core tests.
+When `habit-hooks` blocks a commit, fix the smell. Snooze only with explicit user approval.
+
+Then pre-commit hook (`scripts/pre_commit_checks.sh`) formats, lints and runs Core tests.

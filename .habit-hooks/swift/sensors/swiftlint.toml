@@ -1,0 +1,1 @@
+argv = ["${python}", "${dir}/swiftlint_sensor.py", "${detector:swiftlint}", "${files}"]

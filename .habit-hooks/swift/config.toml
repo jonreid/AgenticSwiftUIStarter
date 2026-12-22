@@ -1,0 +1,14 @@
+language = "swift"
+# Mirrors .swiftlint.yml's `excluded`: with --force-exclude, a scope holding only
+# excluded files makes SwiftLint exit 1 "No lintable files" — a failed run.
+files = [
+  "**/*.swift",
+  "!AppNamePlaceholderCore/.build/**",
+  "!AppNamePlaceholderCore/Sources/AppNamePlaceholderCore/ThirdParty/**",
+]
+# Named sensors (sensors/<name>.toml) rather than inline tables: the released
+# habit-hooks 1.5.0 reads only names.
+sensors = ["swiftlint", "jscpd-tests"]
+detectors = [
+  { name = "swiftlint", kind = "command", install = "brew install swiftlint" },
+]

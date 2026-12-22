@@ -5,6 +5,7 @@ A SwiftUI app template wired for test-driven development and agentic coding:
 - “Core” Swift Package for view-independent logic with blazingly fast tests.
 - Expressive tests of SwiftUI views using ViewInspector with boilerplate helpers.
 - Pre-commit gate that does build, formatting, linting, and copy-paste detection.
+- [habit-hooks](https://github.com/habit-hooks/habit-hooks) gate that blocks Claude Code commits on code smells and coaches the fix.
 
 ## Getting started
 
@@ -17,7 +18,7 @@ Create a repo from this template. Then from the project root:
 
 `install.sh` does the following:
 
-- Uses Homebrew to install SwiftFormat, SwiftLint, ShellCheck, jscpd, cloc, and xcbeautify.
+- Uses Homebrew to install SwiftFormat, SwiftLint, ShellCheck, jscpd, cloc, xcbeautify, and habit-hooks.
 - Installs a pre-commit hook that runs `scripts/pre_commit_checks.sh`.
 - Does an initial build to resolve package dependencies so that build scripts can skip package resolution.
 
