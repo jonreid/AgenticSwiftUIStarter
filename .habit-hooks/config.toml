@@ -2,3 +2,6 @@ plugins = ["swift", "generic"]
 
 [sensors.line-count]
 disabled = true
+
+[smells.oversized-block]
+guide = "oversized-function.md"
