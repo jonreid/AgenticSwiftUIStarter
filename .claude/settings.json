@@ -7,13 +7,13 @@
           {
             "type": "command",
             "if": "Bash(*git commit*)",
-            "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/habit_hooks_gate.sh",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/check_smells.sh",
             "timeout": 60
           },
           {
             "type": "command",
             "if": "Bash(*commit.sh*)",
-            "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/habit_hooks_gate.sh",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/check_smells.sh",
             "timeout": 60
           }
         ]
