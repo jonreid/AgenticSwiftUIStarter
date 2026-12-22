@@ -27,8 +27,8 @@ coach_fixes() {
 }
 
 reject() {
-  local claude_feedback=2
-  exit "$claude_feedback"
+  local show_stderr_to_claude=2
+  exit "$show_stderr_to_claude"
 }
 
 main "$@"
