@@ -50,7 +50,6 @@ lint_staged_scripts() {
 lint_staged_swift() {
   (( ${#staged_swift[@]} )) || return 0
   swiftlint lint --force-exclude --quiet --strict "${staged_swift[@]}"
-  scripts/cpd.sh
 }
 
 main "$@"

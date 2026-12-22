@@ -3,10 +3,10 @@ set -euo pipefail
 
 main() {
   enter_project
-  find_smells || block_commit
+  find_smells || reject
   if has_smells; then
     coach_fixes
-    block_commit
+    reject
   fi
 }
 
@@ -26,9 +26,9 @@ coach_fixes() {
   habit-mapper <<<"$smells" >&2 || true
 }
 
-block_commit() {
-  local claude_hook_block=2
-  exit "$claude_hook_block"
+reject() {
+  local claude_feedback=2
+  exit "$claude_feedback"
 }
 
 main "$@"

@@ -4,8 +4,8 @@ A SwiftUI app template wired for test-driven development and agentic coding:
 
 - “Core” Swift Package for view-independent logic with blazingly fast tests.
 - Expressive tests of SwiftUI views using ViewInspector with boilerplate helpers.
-- Pre-commit gate that does build, formatting, linting, and copy-paste detection.
-- [habit-hooks](https://github.com/habit-hooks/habit-hooks) gate that blocks Claude Code commits on code smells and coaches the fix.
+- Pre-commit gate that does formatting, linting, build, and Core tests.
+- [habit-hooks](https://github.com/habit-hooks/habit-hooks) gate that coaches Claude Code to fix code smells (including copy-paste) after each commit, and blocks pushes while smells remain.
 
 ## Getting started
 
@@ -13,13 +13,14 @@ Create a repo from this template. Then from the project root:
 
 ```sh
 ./setup/rename.sh NameOfYourApp  # rename AppNamePlaceholder everywhere
-./setup/install.sh               # install tools + pre-commit hook
+./setup/install.sh               # install tools + git hooks
 ```
 
 `install.sh` does the following:
 
 - Uses Homebrew to install SwiftFormat, SwiftLint, ShellCheck, jscpd, cloc, xcbeautify, and habit-hooks.
 - Installs a pre-commit hook that runs `scripts/pre_commit_checks.sh`.
+- Installs a pre-push hook that runs `scripts/habit_hooks_gate.sh`.
 - Does an initial build to resolve package dependencies so that build scripts can skip package resolution.
 
 Agents use Xcode's MCP server to open the project in Xcode and run app tests. To let them:

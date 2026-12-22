@@ -5,7 +5,7 @@ main() {
   cd "$(dirname "$0")/.."
   require_homebrew
   install_tools
-  install_pre_commit_hook
+  install_git_hooks
   resolve_packages
 }
 
@@ -20,21 +20,27 @@ install_tools() {
   brew bundle --file setup/Brewfile
 }
 
-install_pre_commit_hook() {
-  local repo_root
-  if ! repo_root="$(git rev-parse --show-toplevel 2>/dev/null)"; then
-    echo "Not a git repo; skipping pre-commit hook." >&2
+install_git_hooks() {
+  if ! git rev-parse --git-dir >/dev/null 2>&1; then
+    echo "Not a git repo; skipping git hooks." >&2
     return 0
   fi
-  local hook="$repo_root/.git/hooks/pre-commit"
-  cat > "$hook" <<'EOF'
+  install_git_hook pre-commit scripts/pre_commit_checks.sh
+  install_git_hook pre-push scripts/habit_hooks_gate.sh
+}
+
+install_git_hook() {
+  local name="$1" script="$2"
+  local hook
+  hook="$(git rev-parse --git-path "hooks/$name")"
+  cat > "$hook" <<EOF
 #!/usr/bin/env bash
 set -euo pipefail
 
-scripts/pre_commit_checks.sh
+$script
 EOF
   chmod +x "$hook"
-  echo "Installed pre-commit hook."
+  echo "Installed $name hook."
 }
 
 resolve_packages() {

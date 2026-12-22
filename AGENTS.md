@@ -35,6 +35,6 @@ Before other Xcode MCP tools, open project with `XcodeOpenWorkspace` unless `Xco
 
 ## Committing
 
-When `habit-hooks` blocks a commit, fix the smell. Snooze only with explicit user approval.
+Pre-commit hook (`scripts/pre_commit_checks.sh`) formats, lints and runs Core tests.
 
-Then pre-commit hook (`scripts/pre_commit_checks.sh`) formats, lints and runs Core tests.
+After commit, `habit-hooks` reports smells. Fix them in Refactor phase, as separate commits. Snooze only with explicit user approval. Pre-push hook blocks push while smells remain.
