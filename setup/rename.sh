@@ -12,6 +12,7 @@ main() {
   require_clean_tree
   replace_name_in_files "setup/${0##*/}"
   rename_paths
+  stage_changes
   remove_stale_build
   echo "Renamed $OLD -> $NEW. Review with: git status"
 }
@@ -73,6 +74,10 @@ shallowest_path_with_old_name() {
       }
     }
   '
+}
+
+stage_changes() {
+  git add --update
 }
 
 remove_stale_build() {
