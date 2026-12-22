@@ -13,7 +13,7 @@ A SwiftUI app template wired for test-driven development and agentic coding:
 - Xcode 27
 - [Homebrew](https://brew.sh)
 
-The app's deployment target is iOS 18.6.
+The app's deployment target is iOS 26.0.
 
 ## Getting started
 
