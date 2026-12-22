@@ -13,7 +13,6 @@ on:
       - '.habit-hooks/**'
       - '.claude/**'
       - 'scripts/cloc.sh'
-      - 'scripts/cpd.sh'
       - 'scripts/habit_hooks_gate.sh'
       - 'scripts/pre_commit_checks.sh'
       - 'setup/**'
