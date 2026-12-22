@@ -6,7 +6,6 @@ main() {
   collect_staged_swift
   format_staged_swift
   lint_staged_scripts
-  lint_staged_swift
   scripts/test_core.sh
 }
 
@@ -45,11 +44,6 @@ format_staged_swift() {
 
 lint_staged_scripts() {
   git diff --cached --name-only -z --diff-filter=d -- '*.sh' | xargs -0 -r shellcheck -x
-}
-
-lint_staged_swift() {
-  (( ${#staged_swift[@]} )) || return 0
-  swiftlint lint --force-exclude --quiet --strict "${staged_swift[@]}"
 }
 
 main "$@"

@@ -4,8 +4,8 @@ A SwiftUI app template wired for test-driven development and agentic coding:
 
 - “Core” Swift Package for view-independent logic with blazingly fast tests.
 - Expressive tests of SwiftUI views using ViewInspector with boilerplate helpers.
-- Pre-commit gate that does formatting, linting, build, and Core tests.
-- [habit-hooks](https://github.com/habit-hooks/habit-hooks) gate that coaches Claude Code to fix code smells (including copy-paste) after each commit, and blocks pushes while smells remain.
+- Pre-commit gate that does formatting, SwiftLint autofixes, shell script linting, build, and Core tests.
+- [habit-hooks](https://github.com/habit-hooks/habit-hooks) gate that coaches Claude Code to fix code smells (including SwiftLint violations and copy-paste) after each commit, and blocks pushes while smells remain.
 
 ## Getting started
 
