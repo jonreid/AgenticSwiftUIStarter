@@ -2,6 +2,12 @@
 
 import PackageDescription
 
+let swiftSettings: [SwiftSetting] = [
+    .enableUpcomingFeature("InferIsolatedConformances"),
+    .enableUpcomingFeature("MemberImportVisibility"),
+    .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+]
+
 let package = Package(
     name: "AppNamePlaceholderCore",
     defaultLocalization: "en",
@@ -20,10 +26,12 @@ let package = Package(
     targets: [
         .target(
             name: "AppNamePlaceholderCore",
+            swiftSettings: swiftSettings,
         ),
         .testTarget(
             name: "AppNamePlaceholderCoreTests",
             dependencies: ["AppNamePlaceholderCore"],
+            swiftSettings: swiftSettings,
         ),
     ],
     swiftLanguageModes: [.v6],

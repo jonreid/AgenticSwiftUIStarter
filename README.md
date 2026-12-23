@@ -15,6 +15,18 @@ A SwiftUI app template wired for test-driven development and agentic coding:
 
 The app's deployment target is iOS 26.0.
 
+## Swift settings
+
+App and Core share these settings:
+
+- Swift 6 language mode, so the compiler checks for data races.
+- Approachable Concurrency, so `nonisolated` async functions run on the caller's actor. Mark CPU-heavy ones `@concurrent` to keep them off the main thread.
+- Member import visibility, so each file imports the modules whose members it uses.
+
+One difference: app code is `@MainActor` by default, and Core code isn't.
+
+The app's settings are at project level, so new targets inherit them. Core's are in `Package.swift`.
+
 ## Getting started
 
 [Create a repo from this template](https://github.com/jonreid/AgenticSwiftUIStarter/generate) and clone it. Or do both from the command line:
