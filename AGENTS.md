@@ -37,6 +37,5 @@ Before first Xcode MCP call that needs project, run `XcodeOpenWorkspace`. Pass t
 
 ## Committing
 
-Pre-commit hook (`scripts/pre_commit_checks.sh`) autofixes and formats Swift, lints shell scripts, and runs Core tests.
-
-After commit, `habit-hooks` reports smells, including all SwiftLint violations and duplication. Fix them in Refactor phase, as separate commits. Snooze only with explicit user approval. Pre-push hook blocks push while smells remain.
+- Leave Swift formatting and shell script linting to pre-commit hook, which also runs Core tests.
+- After commit, fix smells that `habit-hooks` reports, in Refactor phase, as separate commits, until `scripts/check_smells.sh` passes. Snooze only with explicit user approval.
