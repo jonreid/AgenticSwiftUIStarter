@@ -100,6 +100,13 @@ Thanks to [Llewellyn Falco](https://llewellynfalco.blogspot.com) for the auto-me
 
 Use, copy, modify, and distribute this template for any purpose, with no attribution required. Your project's license is yours to choose. Files with their own license header keep that license. The template is provided as is, without warranty of any kind.
 
+## See Also
+
+- [TDD Skill](https://github.com/jonreid/TDDSkill): Keep your agent from jumping straight to code. It plans the test order, predicts each failure, and moves through red, green, and refactor in small steps, stopping when something surprises it.
+- [ViewInspector Skill](https://github.com/jonreid/ViewInspectorSkill): Write SwiftUI unit tests by looking up what ViewInspector supports, instead of guessing.
+- [TestableView](https://github.com/jonreid/TestableView): Cut the boilerplate from ViewInspector tests of views that use `@State` or `@Environment`, so you can zero in on your test’s intent.
+- [Discovery Tree Skill](https://github.com/jonreid/DiscoveryTreeSkill): Instead of a flat to-do list, see your work as a tree. Break tasks into subtrees only as you discover what they need, and see at a glance what’s done, in progress, or blocked.
+
 ## About the Author
 
 Jon Reid is the author of _[iOS Unit Testing by Example](https://iosunittestingbyexample.com)._  
