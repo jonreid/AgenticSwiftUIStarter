@@ -2,7 +2,7 @@
 
 ## Domain language
 
-- Read docs/glossary.md before domain work; use its terms in names, tests, prompts, commits
+- Read docs/glossary.md before domain work; use its terms in names, tests, prompts, commits, and its UI column for user-facing text
 - When a new domain term emerges or a term's meaning shifts, propose a glossary entry
 
 ## Where code goes
