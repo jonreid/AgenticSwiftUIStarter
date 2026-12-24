@@ -16,8 +16,8 @@ A SwiftUI template app for agentic coding with rapid test feedback, by the autho
 
 - “Core” Swift Package for everything but the views, including view models, with blazingly fast tests.
 - Humble views: they show view model state and pass along user actions, so most behavior can be tested in Core.
-- Expressive tests of SwiftUI views using ViewInspector, with helpers for views whose state changes (`TestableView`) and for sheets (`inspectableSheet`).
-- App launch that skips `ContentView` during tests, so your UI doesn't run behind them.
+- Expressive [tests of SwiftUI views](https://qualitycoding.org/beyond-ui-tests-why-swiftui-unit-testing-matters/) using [ViewInspector](https://qualitycoding.org/viewinspector-swiftui-testing/), with helpers for views whose state changes (`TestableView`) and for sheets (`inspectableSheet`, adapted from [ViewInspector's guide](https://github.com/nalexn/ViewInspector/blob/master/guide_popups.md) by Alexey Naumov).
+- [App launch bypass](https://qualitycoding.org/bypass-swiftui-app-launch-unit-testing/) for tests, so `ContentView` doesn't load and interfere with them.
 - Test plan with full interoperability between Swift Testing and XCTest, so a failed assertion from either one fails the test.
 - String Catalogs for app and Core, with generated symbols so Core tests can check text.
 
@@ -26,13 +26,13 @@ A SwiftUI template app for agentic coding with rapid test feedback, by the autho
 - Swift 6 language mode, so the compiler checks for data races.
 - Strict SwiftLint configuration with over 100 opt-in rules, including accessibility checks.
 - Pre-commit hook that formats code with SwiftFormat, autofixes SwiftLint violations, lints shell scripts with ShellCheck, and builds and tests Core.
-- [habit-hooks](https://github.com/habit-hooks/habit-hooks) integration that reports code smells (including SwiftLint violations and copy-paste) after each commit, whether made by you or an agent, with coaching on how to fix them. It blocks pushes while smells remain. Test code is allowed longer repeated passages than production code.
-- [XcodeWarnings](https://github.com/jonreid/XcodeWarnings) to turn on more compiler and static analyzer warnings.
+- Integration with [habit-hooks](https://habit-hooks.com) by [Ivett Ördög](https://ivettordog.com) that reports code smells (including SwiftLint violations and copy-paste) after each commit, whether made by you or an agent, with coaching on how to fix them. It blocks pushes while smells remain. Test code is allowed longer repeated passages than production code.
+- [XcodeWarnings](https://github.com/jonreid/XcodeWarnings) to [turn on more compiler and static analyzer warnings](https://qualitycoding.org/xcode-warnings/).
 - `ThirdParty` and `vendor` folders, if you add them, are exempt from formatting, linting, and copy-paste checks.
 
 ### Continuous integration
 
-- GitHub Actions workflow that runs Core tests, app tests, and a release build. It caches Swift packages and a warmed-up simulator.
+- [GitHub Actions workflow](https://qualitycoding.org/github-actions-ci-xcode/) that runs Core tests, app tests, and a release build. It caches Swift packages and a warmed-up simulator.
 - Dependabot updates for GitHub Actions that [merge themselves](#dependabot-auto-merge) once CI passes. They don't cover Swift packages.
 
 ## Requirements
@@ -90,6 +90,8 @@ Settings and secrets don't carry over from the template, so set these in your Gi
 1. In Settings > General, turn on “Allow auto-merge”.
 2. In Settings > Secrets and variables > Dependabot, add `GH_ACTION_TOKEN` holding a classic personal access token with `repo` and `workflow` scopes.
 
+Thanks to [Llewellyn Falco](https://llewellynfalco.blogspot.com) for the auto-merge trick.
+
 ## License
 
 Use, copy, modify, and distribute this template for any purpose, with no attribution required. Your project's license is yours to choose. Files with their own license header keep that license. The template is provided as is, without warranty of any kind.
@@ -97,7 +99,7 @@ Use, copy, modify, and distribute this template for any purpose, with no attribu
 ## About the Author
 
 Jon Reid is the author of _[iOS Unit Testing by Example](https://iosunittestingbyexample.com)._  
-Find more at [Quality Coding](https://qualitycoding.org).
+Find more at [Quality Coding](https://qualitycoding.org), including the [TDD with SwiftUI series](https://qualitycoding.org/tdd-swiftui-series/).
 
 [![Bluesky](https://img.shields.io/bluesky/followers/qualitycoding.org)](https://bsky.app/profile/qualitycoding.org)
 [![Mastodon](https://img.shields.io/mastodon/follow/109765011064804734?domain=https%3A%2F%2Fiosdev.space)](https://iosdev.space/@qcoding)
