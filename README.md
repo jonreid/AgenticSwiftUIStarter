@@ -74,6 +74,7 @@ To let agents use Xcode:
 - To run app tests on a simulator other than iPhone 17, edit `SIMULATOR` in `scripts/simulator.sh`.
 - To run GitHub Actions with an Xcode version other than 27.2, edit `DEVELOPER_DIR` in `.github/workflows/build.yml`.
 - Add your app's terms to `docs/glossary.md` as its domain emerges.
+- When you add a second language, extend the preview check in `AGENTS.md` to also render the longest language, plus a right-to-left one if you support any.
 
 ### Running tests
 
