@@ -2,17 +2,17 @@
 
 [![Build](https://github.com/jonreid/AgenticSwiftUIStarter/actions/workflows/build.yml/badge.svg)](https://github.com/jonreid/AgenticSwiftUIStarter/actions/workflows/build.yml)
 
-A SwiftUI template app for agentic coding with rapid test feedback, by the author of _[iOS Unit Testing by Example](https://iosunittestingbyexample.com)._ Inspired by Steven Diamante’s [AgenticStarterProject](https://github.com/SDiamante13/AgenticStarterProject).
+A SwiftUI template app for agentic coding with rapid test feedback, by the author of _[iOS Unit Testing by Example](https://iosunittestingbyexample.com)._ Inspired by [AgenticStarterProject](https://github.com/SDiamante13/AgenticStarterProject) by [Steven Diamante](https://diamantetechcoaching.com).
 
 ## Features
 
 ### Agent support
 
-- Preconfigured for Claude Code, including a hook that shows it any code smells after it commits. Other agents can use `AGENTS.md`, and see code smells in the output of `git commit`, but you may need to set up Xcode's MCP server yourself (`xcrun mcpbridge`).
+- Preconfigured for Claude Code, including a hook that coaches it about code smells. Other agents can use `AGENTS.md`, and see the same coaching in the output of `git commit`, but you may need to set up Xcode's MCP server yourself (`xcrun mcpbridge`).
 - `AGENTS.md` that tells agents where code goes, what to test where, and to check SwiftUI previews in light mode, dark mode, and the largest Dynamic Type size.
-- [Domain glossary](https://martinfowler.com/bliki/GeneratedGlossary.html) (`docs/glossary.md`) that gives your team and your agents a shared language for names, tests, prompts, and commits. Agents propose entries as new terms emerge.
-- Xcode's MCP server, so agents can run app tests and render previews.
-- Test scripts that print short verdicts to save agent tokens. Tests that record warnings fail the run.
+- [Domain glossary](https://martinfowler.com/bliki/GeneratedGlossary.html) (`docs/glossary.md`) that gives your team and your agents a shared language for user-facing text, identifiers, tests, prompts, and commits. Agents propose entries as new terms emerge.
+- Set up to use Xcode's MCP server, so agents can run app tests more quickly than `xcodebuild test` and render previews.
+- Test scripts that print short results to reduce token use.
 
 ### Architecture and testing
 
