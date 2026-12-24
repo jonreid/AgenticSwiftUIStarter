@@ -14,7 +14,7 @@
 
 ## Xcode MCP
 
-Before other Xcode MCP tools, open project with `XcodeOpenWorkspace` unless `XcodeListWorkspaces` shows it.
+Before first Xcode MCP call that needs project, run `XcodeOpenWorkspace`. Pass the `workspaceIdentifier` it returns to later calls.
 
 ## Tests
 
