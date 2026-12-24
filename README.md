@@ -8,11 +8,12 @@ A SwiftUI template app for agentic coding with rapid test feedback, by the autho
 
 ### Agent support
 
-- Preconfigured for Claude Code, including a hook that coaches it about code smells. Other agents can use `AGENTS.md`, and see the same coaching in the output of `git commit`, but you may need to set up Xcode's MCP server yourself (`xcrun mcpbridge`).
-- `AGENTS.md` that tells agents where code goes, what to test where, and to check SwiftUI previews in light mode, dark mode, and the largest Dynamic Type size.
-- [Domain glossary](https://martinfowler.com/bliki/GeneratedGlossary.html) (`docs/glossary.md`) that gives your team and your agents a shared language for user-facing text, identifiers, tests, prompts, and commits. Agents propose entries as new terms emerge.
-- Set up to use Xcode's MCP server, so agents can run app tests more quickly than `xcodebuild test` and render previews.
-- Test scripts that print short results to reduce token use.
+- Ready for Claude Code, with a hook that checks each commit for code smells and coaches it to fix them.
+- Works with other agents too: they can read `AGENTS.md`, and get the same coaching in the output of `git commit`.
+- Xcode's MCP server, so agents can render previews, and run app tests more quickly than with `xcodebuild test`. Agents other than Claude Code may need you to set it up (`xcrun mcpbridge`).
+- `AGENTS.md` that tells agents where code goes, which tests go where, and to check SwiftUI previews in light mode, dark mode, and the largest Dynamic Type size.
+- [Domain glossary](https://martinfowler.com/bliki/GeneratedGlossary.html) (`docs/glossary.md`) that gives you and your agents a shared language for user-facing text, identifiers, tests, prompts, and commits. Agents propose new terms as they emerge.
+- Test scripts with short output, to save tokens.
 
 ### Architecture and testing
 
