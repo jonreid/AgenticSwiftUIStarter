@@ -8,14 +8,14 @@ A SwiftUI template app for agentic coding with rapid test feedback, by the autho
 
 - Preconfigured for Claude Code, including a hook that shows it any code smells after it commits. Other agents can use `AGENTS.md`, and see code smells in the output of `git commit`, but you may need to set up Xcode's MCP server yourself (`xcrun mcpbridge`).
 - `AGENTS.md` that tells agents where code goes, what to test where, and to check SwiftUI previews in light mode, dark mode, and the largest Dynamic Type size.
-- Domain glossary (`docs/glossary.md`) that gives your team and your agents a shared language for names, tests, prompts, and commits. Agents propose entries as new terms emerge.
+- [Domain glossary](https://martinfowler.com/bliki/GeneratedGlossary.html) (`docs/glossary.md`) that gives your team and your agents a shared language for names, tests, prompts, and commits. Agents propose entries as new terms emerge.
 - Xcode's MCP server, so agents can run app tests and render previews.
 - Test scripts that print short verdicts to save agent tokens. Tests that record warnings fail the run.
 
 ### Architecture and testing
 
 - “Core” Swift Package for everything but the views, including view models, with blazingly fast tests.
-- Humble views: they show view model state and pass along user actions, so most behavior can be tested in Core.
+- [Humble](https://martinfowler.com/bliki/HumbleObject.html) views: they show view model state and pass along user actions, so most behavior can be tested in Core.
 - Expressive [tests of SwiftUI views](https://qualitycoding.org/beyond-ui-tests-why-swiftui-unit-testing-matters/) using [ViewInspector](https://qualitycoding.org/viewinspector-swiftui-testing/), with helpers for views whose state changes (`TestableView`) and for sheets (`inspectableSheet`, adapted from [ViewInspector's guide](https://github.com/nalexn/ViewInspector/blob/master/guide_popups.md) by Alexey Naumov).
 - [App launch bypass](https://qualitycoding.org/bypass-swiftui-app-launch-unit-testing/) for tests, so `ContentView` doesn't load and interfere with them.
 - Test plan with full interoperability between Swift Testing and XCTest, so a failed assertion from either one fails the test.
