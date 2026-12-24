@@ -5,7 +5,8 @@ disabled_rules:
 
 excluded:
   - AppNamePlaceholderCore/.build
-  - AppNamePlaceholderCore/Sources/AppNamePlaceholderCore/ThirdParty
+  - "**/ThirdParty"
+  - "**/vendor"
 
 analyzer_rules:
   - capture_variable

@@ -4,7 +4,8 @@ language = "swift"
 files = [
   "**/*.swift",
   "!AppNamePlaceholderCore/.build/**",
-  "!AppNamePlaceholderCore/Sources/AppNamePlaceholderCore/ThirdParty/**",
+  "!**/ThirdParty/**",
+  "!**/vendor/**",
 ]
 # Named sensors (sensors/<name>.toml) rather than inline tables: the released
 # habit-hooks 1.5.0 reads only names.
