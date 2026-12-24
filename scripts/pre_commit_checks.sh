@@ -31,7 +31,7 @@ collect_staged_swift() {
   staged_swift=()
   while IFS= read -r file; do
     staged_swift+=("$file")
-  done < <(git diff --cached --name-only --diff-filter=d -- '*.swift' | grep -v '/ThirdParty/' || true)
+  done < <(git diff --cached --name-only --diff-filter=d -- '*.swift' | grep -vE '(^|/)(ThirdParty|vendor)/' || true)
 }
 
 format_staged_swift() {
