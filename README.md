@@ -1,5 +1,7 @@
 # Agentic SwiftUI Starter
 
+[![Build](https://github.com/jonreid/AgenticSwiftUIStarter/actions/workflows/build.yml/badge.svg)](https://github.com/jonreid/AgenticSwiftUIStarter/actions/workflows/build.yml)
+
 A SwiftUI template app for agentic coding with rapid test feedback, by the author of _[iOS Unit Testing by Example](https://iosunittestingbyexample.com)._ Inspired by Steven Diamante’s [AgenticStarterProject](https://github.com/SDiamante13/AgenticStarterProject).
 
 ## Features
