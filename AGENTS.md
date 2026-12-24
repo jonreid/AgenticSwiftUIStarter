@@ -2,15 +2,15 @@
 
 ## Domain language
 
-- Read docs/glossary.md before domain work; use its terms in names, tests, prompts, commits, and its UI column for user-facing text.
-- When a new domain term emerges or a term's meaning shifts, propose a glossary entry. Once agreed, rename matching folders, types and tests.
+- Before naming types, tests or folders, or writing user-facing text, read `docs/glossary.md`. Use its terms in names, tests, prompts and commits, and its UI column for user-facing text.
+- When a new domain term emerges or a term's meaning shifts, propose a glossary entry. Once agreed, rename until no folder, type, test or doc uses the old name.
 
 ## Where code goes
 
 - Put logic, view models, networking and persistence in `AppNamePlaceholderCore` package, where tests run in seconds.
-- Keep app views humble (Humble Object pattern): show view model state, pass user actions to view model, hold only view-local UI state like focus or whether confirmation is showing.
-- Group files in folders by screen or use case, nested under domain area, like `Account/SignIn`. Name folders with glossary terms, not kinds of code like `Views` or `ViewModels`.
-- Mirror folder paths across app, Core, and their tests, so view, view model and tests are easy to find from each other.
+- Keep app views humble (Humble Object pattern). They hold only view-local UI state, like focus or whether confirmation is showing.
+- Group files in folders by screen or use case, nested under domain area, like `Account/SignIn`. Name folders with glossary terms, not kinds of code like `Views` or `ViewModels`. Code shared across domain areas goes in `Shared`.
+- Mirror folder paths across app, Core, and their tests.
 
 ## Xcode MCP
 
