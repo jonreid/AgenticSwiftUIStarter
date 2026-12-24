@@ -23,7 +23,7 @@ A SwiftUI template app for agentic coding with rapid test feedback, by the autho
 
 ### Code quality
 
-- Swift 6 language mode, so the compiler checks for data races. `nonisolated` async functions run on the caller's actor, so mark CPU-heavy ones `@concurrent`.
+- Swift 6 language mode, so the compiler checks for data races.
 - Strict SwiftLint configuration with over 100 opt-in rules, including accessibility checks.
 - Pre-commit hook that formats code with SwiftFormat, autofixes SwiftLint violations, lints shell scripts with ShellCheck, and builds and tests Core.
 - [habit-hooks](https://github.com/habit-hooks/habit-hooks) integration that reports code smells (including SwiftLint violations and copy-paste) after each commit, whether made by you or an agent, with coaching on how to fix them. It blocks pushes while smells remain. Test code is allowed longer repeated passages than production code.
