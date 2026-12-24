@@ -28,7 +28,7 @@ A SwiftUI template app for agentic coding with rapid test feedback, by the autho
 - Pre-commit hook that formats code with SwiftFormat, autofixes SwiftLint violations, lints shell scripts with ShellCheck, and builds and tests Core.
 - [habit-hooks](https://github.com/habit-hooks/habit-hooks) integration that reports code smells (including SwiftLint violations and copy-paste) after each commit, whether made by you or an agent, with coaching on how to fix them. It blocks pushes while smells remain. Test code is allowed longer repeated passages than production code.
 - [XcodeWarnings](https://github.com/jonreid/XcodeWarnings) to turn on more compiler and static analyzer warnings.
-- `ThirdParty` folder in Core's sources, if you add one, is exempt from formatting, linting, and copy-paste checks.
+- `ThirdParty` and `vendor` folders, if you add them, are exempt from formatting, linting, and copy-paste checks.
 
 ### Continuous integration
 
