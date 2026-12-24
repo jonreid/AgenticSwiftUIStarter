@@ -1,2 +1,3 @@
 --disable redundantThrows
---exclude ThirdParty
+--exclude **/ThirdParty
+--exclude **/vendor
