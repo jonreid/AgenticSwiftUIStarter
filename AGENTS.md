@@ -20,8 +20,8 @@ Before first Xcode MCP call that needs project, run `XcodeOpenWorkspace`. Pass t
 
 - Test behavior in Core. App tests check only what depends on SwiftUI: what view shows and enables for each state, styling that carries meaning (like red delete button, or count turning red near its limit), user actions it passes on, and SwiftUI conformances like custom Layout, ButtonStyle or ViewModifier.
 - Core: run `scripts/test_core.sh` from project root.
-- App: run with Xcode MCP `RunAllTests`, or `RunSomeTests` for a few.
-- Use Swift Testing unless test needs ViewInspector (XCTest only).
+- App: run with Xcode MCP. Use `RunSomeTests` while working. Before committing changes to app code, or Core code it uses, `RunAllTests` must pass.
+- Use XCTest for ViewInspector tests, Swift Testing for everything else.
 - Make view conform to `TestableView` when tests need it hosted: to see effect of `@State` changing, or to inject `@Environment` value. Keep `@State` private unless tests read it directly, like view model the view owns.
 
 ## Appearance
