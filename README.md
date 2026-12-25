@@ -4,7 +4,7 @@ A SwiftUI template app for agentic coding with rapid test feedback, by the autho
 
 ## Features
 
-### Agent support
+### Agent Support
 
 - Supports Claude Code, with a hook that checks each commit for code smells and coaches it to fix them. Other agents can also read `AGENTS.md`, and get the same coaching information from the output of `git commit`.
 - Xcode's MCP server already enabled for Claude Code.
@@ -12,7 +12,7 @@ A SwiftUI template app for agentic coding with rapid test feedback, by the autho
 - [Domain glossary](https://martinfowler.com/bliki/GeneratedGlossary.html) (`docs/glossary.md`) that gives you and your agents a shared language. Used for user-facing text, identifiers, tests, prompts, and commits. Agents suggest new terms as they come up.
 - Test scripts with concise output, significantly reducing token use.
 
-### Architecture and testing
+### Architecture and Testing
 
 - A simple App/Core division. The “Core” Swift Package excludes views and has blazingly fast tests. Views are [humble](https://martinfowler.com/bliki/HumbleObject.html), showing information from the view models and relaying user input. The view models live in the core. Most functionality can be then be checked with the fastest tests.
 - Uses Xcode MCP to run App tests — much faster than using `xcodebuild test`.
@@ -21,7 +21,7 @@ A SwiftUI template app for agentic coding with rapid test feedback, by the autho
 - Full interoperability between Swift Testing and XCTest. A failed assertion from other will cause tests to fail regardless of the test runner.
 - String Catalogs for App and Core, with generated symbols so Core tests can check text.
 
-### Code quality
+### Code Quality
 
 - Swift 6 language mode to detect data races.
 - Strict SwiftLint configuration with over 100 opt-in rules, including accessibility checks.
@@ -30,7 +30,7 @@ A SwiftUI template app for agentic coding with rapid test feedback, by the autho
 - [XcodeWarnings](https://github.com/jonreid/XcodeWarnings) to [enable additional compiler and static analysis warnings](https://qualitycoding.org/xcode-warnings/).
 - If you add `ThirdParty` or `vendor` folders, they are excluded from formatting, linting, and copy-paste checks.
 
-### Continuous integration tooling
+### Continuous Integration Tooling
 
 - [GitHub Actions workflow](https://qualitycoding.org/github-actions-ci-xcode/) that runs Core tests and App tests, and does a release build. It caches Swift packages and a warmed-up simulator.
 - Dependabot updates for GitHub Actions are [automatically merged](#dependabot-auto-merge) once CI actions pass.
@@ -40,7 +40,7 @@ A SwiftUI template app for agentic coding with rapid test feedback, by the autho
 - Xcode 27 to take advantage of full Swift Testing and XCTest interoperability in Swift 6.4
 - [Homebrew](https://brew.sh)
 
-## Getting started
+## Getting Started
 
 [Create a repo from this template](https://github.com/jonreid/AgenticSwiftUIStarter/generate). Your new repo starts with its own history. Then from the project directory:
 
@@ -58,7 +58,7 @@ To let agents use Xcode:
 1. In Xcode > Settings > Intelligence, set “Allow External Agents to Use Xcode Tools” to Always.
 2. The first time you open `claude` in the project, authorize the `xcode` MCP server.
 
-### Make it yours
+### Make It Yours
 
 - Replace this README with your own. Keep the instruction to run `./setup/install.sh`: Git doesn't clone hooks, so each new clone requires this step.
 - Specify your app’s bundle identifier and signing team in Xcode.
@@ -67,7 +67,7 @@ To let agents use Xcode:
 - Add your app's domain terminology to `docs/glossary.md`.
 - When you add support for more language, extend the preview check in `AGENTS.md` to also render the longest language — German is usually a good for this. Also add a right-to-left language if you support any.
 
-### Running tests
+### Running Tests
 
 From the project root:
 
@@ -78,7 +78,7 @@ scripts/test_app.sh   # App tests, in the simulator
 
 Or run the App tests in Xcode with Product > Test.
 
-### Dependabot auto-merge
+### Dependabot Auto-Merge
 
 Neither settings nor secrets are inherited from the template. Instead, configure them in your own GitHub repository:
 
