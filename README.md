@@ -8,73 +8,66 @@ A SwiftUI template app for agentic coding with rapid test feedback, by the autho
 
 ### Agent support
 
-- Ready for Claude Code, with a hook that checks each commit for code smells and coaches it to fix them.
-- Works with other agents too: they can read `AGENTS.md`, and get the same coaching in the output of `git commit`.
-- Xcode's MCP server, so agents can render previews, and run app tests more quickly than with `xcodebuild test`. Agents other than Claude Code may need you to set it up (`xcrun mcpbridge`).
-- `AGENTS.md` that tells agents where code goes, which tests go where, and to check SwiftUI previews in light mode, dark mode, and the largest Dynamic Type size.
-- [Domain glossary](https://martinfowler.com/bliki/GeneratedGlossary.html) (`docs/glossary.md`) that gives you and your agents a shared language for user-facing text, identifiers, tests, prompts, and commits. Agents propose new terms as they emerge.
-- Test scripts with short output, to save tokens.
+- Supports Claude Code, with a hook that checks each commit for code smells and coaches it to fix them. Other agents can also read `AGENTS.md`, and get the same coaching information from the output of `git commit`.
+- Xcode's MCP server already enabled for Claude Code.
+- `AGENTS.md` to specify where code  and tests go. Also uses Xcode MCP to check SwiftUI previews in both light and dark mode, and with the biggest Dynamic Type size.
+- [Domain glossary](https://martinfowler.com/bliki/GeneratedGlossary.html) (`docs/glossary.md`) that gives you and your agents a shared language. Used for user-facing text, identifiers, tests, prompts, and commits. Agents suggest new terms as they come up.
+- Test scripts with concise output, significantly reducing token use.
 
 ### Architecture and testing
 
-- “Core” Swift Package for everything but the views, including view models, with blazingly fast tests.
-- [Humble](https://martinfowler.com/bliki/HumbleObject.html) views: they show view model state and pass along user actions, so most behavior can be tested in Core.
-- Expressive [tests of SwiftUI views](https://qualitycoding.org/beyond-ui-tests-why-swiftui-unit-testing-matters/) using [ViewInspector](https://qualitycoding.org/viewinspector-swiftui-testing/), with helpers for views whose state changes (`TestableView`) and for sheets (`inspectableSheet`, adapted from [ViewInspector's guide](https://github.com/nalexn/ViewInspector/blob/master/guide_popups.md) by Alexey Naumov).
-- [App launch bypass](https://qualitycoding.org/bypass-swiftui-app-launch-unit-testing/) for tests, so `ContentView` doesn't load and interfere with them.
-- Test plan with full interoperability between Swift Testing and XCTest, so a failed assertion from either one fails the test.
-- String Catalogs for app and Core, with generated symbols so Core tests can check text.
+- A simple App/Core division. The “Core” Swift Package excludes views and has blazingly fast tests. Views are [humble](https://martinfowler.com/bliki/HumbleObject.html), showing information from the view models and relaying user input. The view models live in the core. Most functionality can be then be checked with the fastest tests.
+- Uses Xcode MCP to run App tests — much faster than using `xcodebuild test`.
+- Powerful [tests for SwiftUI views](https://qualitycoding.org/beyond-ui-tests-why-swiftui-unit-testing-matters/) using [ViewInspector](https://qualitycoding.org/viewinspector-swiftui-testing/). Helpers are provided are provided to simplify testing views which change state (`TestableView`) and for sheets (`InspectableSheet`).
+- [App launch bypass](https://qualitycoding.org/bypass-swiftui-app-launch-unit-testing/) to keep the first view from loading during testing.
+- Full interoperability between Swift Testing and XCTest. A failed assertion from other will cause tests to fail regardless of the test runner.
+- String Catalogs for App and Core, with generated symbols so Core tests can check text.
 
 ### Code quality
 
-- Swift 6 language mode, so the compiler checks for data races.
+- Swift 6 language mode to detect data races.
 - Strict SwiftLint configuration with over 100 opt-in rules, including accessibility checks.
-- Pre-commit hook that formats code with SwiftFormat, autofixes SwiftLint violations, lints shell scripts with ShellCheck, and builds and tests Core.
-- Integration with [habit-hooks](https://habit-hooks.com) by [Ivett Ördög](https://ivettordog.com) that reports code smells (including SwiftLint violations and copy-paste) after each commit, whether made by you or an agent, with coaching on how to fix them. It blocks pushes while smells remain. Test code is allowed longer repeated passages than production code.
-- [XcodeWarnings](https://github.com/jonreid/XcodeWarnings) to [turn on more compiler and static analyzer warnings](https://qualitycoding.org/xcode-warnings/).
-- `ThirdParty` and `vendor` folders, if you add them, are exempt from formatting, linting, and copy-paste checks.
+- Pre-commit hook that automatically formats code with [SwiftFormat](https://github.com/nicklockwood/swiftformat), auto-corrects [SwiftLint](https://github.com/realm/swiftlint) issues, checks shell scripts with [ShellCheck](https://www.shellcheck.net), and runs the Core tests.
+- Uses [habit-hooks](https://habit-hooks.com) by [Ivett Ördög](https://ivettordog.com) to run SwiftLint and [jscpd](https://github.com/kucherenko/jscpd) copy-paste detection. It maps smells to coaching on how to fix the underlying issue instead of just satisfying the metrics. These checks are non-blocking on each commit so you can add refactoring. Pushed are prevented while smells remain.
+- [XcodeWarnings](https://github.com/jonreid/XcodeWarnings) to [enable additional compiler and static analysis warnings](https://qualitycoding.org/xcode-warnings/).
+- If you add `ThirdParty` or `vendor` folders, they are excluded from formatting, linting, and copy-paste checks.
 
-### Continuous integration
+### Continuous integration tooling
 
-- [GitHub Actions workflow](https://qualitycoding.org/github-actions-ci-xcode/) that runs Core tests, app tests, and a release build. It caches Swift packages and a warmed-up simulator.
-- Dependabot updates for GitHub Actions that [merge themselves](#dependabot-auto-merge) once CI passes. They don't cover Swift packages.
+- [GitHub Actions workflow](https://qualitycoding.org/github-actions-ci-xcode/) that runs Core tests and App tests, and does a release build. It caches Swift packages and a warmed-up simulator.
+- Dependabot updates for GitHub Actions are [automatically merged](#dependabot-auto-merge) once CI actions pass.
 
 ## Requirements
 
-- Xcode 27, for Swift 6.4's full interoperability between Swift Testing and XCTest
+- Xcode 27 to take advantage of full Swift Testing and XCTest interoperability in Swift 6.4
 - [Homebrew](https://brew.sh)
 
 ## Getting started
 
-[Create a repo from this template](https://github.com/jonreid/AgenticSwiftUIStarter/generate) and clone it. Or do both from the command line:
-
-```sh
-gh repo create NameOfYourApp --template jonreid/AgenticSwiftUIStarter --private --clone
-```
-
-Your repo starts with a single commit, without the starter's history. Then from the project root:
+[Create a repo from this template](https://github.com/jonreid/AgenticSwiftUIStarter/generate). Your new repo starts with its own history. Then from the project directory:
 
 ```sh
 ./setup/rename.sh NameOfYourApp  # rename AppNamePlaceholder everywhere
 ./setup/install.sh               # install tools + git hooks
 ```
 
-`rename.sh` stages its changes. Review them with `git diff --staged`, then commit.
+`rename.sh` stages changes which you can review with `git diff --staged` . Commit when ready.
 
-`install.sh` installs the tools with Homebrew, sets up the Git hooks, and resolves package dependencies.
+`install.sh` uses Homebrew to install required tools, then sets up the Git hooks. It also resolves package dependencies.
 
 To let agents use Xcode:
 
 1. In Xcode > Settings > Intelligence, set “Allow External Agents to Use Xcode Tools” to Always.
-2. The first time you launch `claude` in the project, approve the `xcode` MCP server.
+2. The first time you open `claude` in the project, authorize the `xcode` MCP server.
 
 ### Make it yours
 
-- Replace this README with your own. Keep the instruction to run `./setup/install.sh`: Git doesn't clone hooks, so each fresh clone needs it.
-- Set your bundle identifier and signing team in Xcode.
-- To run app tests on a simulator other than iPhone 17, edit `SIMULATOR` in `scripts/simulator.sh`.
-- To run GitHub Actions with an Xcode version other than 27.2, edit `DEVELOPER_DIR` in `.github/workflows/build.yml`.
-- Add your app's terms to `docs/glossary.md` as its domain emerges.
-- When you add a second language, extend the preview check in `AGENTS.md` to also render the longest language, plus a right-to-left one if you support any.
+- Replace this README with your own. Keep the instruction to run `./setup/install.sh`: Git doesn't clone hooks, so each new clone requires this step.
+- Specify your app’s bundle identifier and signing team in Xcode.
+- To run App tests on a simulator other than iPhone 17, change the `SIMULATOR` variable in `scripts/simulator.sh`.
+- To use a version of Xcode other than 27.2 to run GitHub Actions, change the `DEVELOPER_DIR` variable in `.github/workflows/build.yml`.
+- Add your app's domain terminology to `docs/glossary.md`.
+- When you add support for more language, extend the preview check in `AGENTS.md` to also render the longest language — German is usually a good for this. Also add a right-to-left language if you support any.
 
 ### Running tests
 
@@ -82,19 +75,19 @@ From the project root:
 
 ```sh
 scripts/test_core.sh  # Core tests, no simulator needed
-scripts/test_app.sh   # app tests, in the simulator
+scripts/test_app.sh   # App tests, in the simulator
 ```
 
-Or run the app tests in Xcode with Product > Test.
+Or run the App tests in Xcode with Product > Test.
 
 ### Dependabot auto-merge
 
-Settings and secrets don't carry over from the template, so set these in your GitHub repo:
+Neither settings nor secrets are inherited from the template. Instead, configure them in your own GitHub repository:
 
 1. In Settings > General, turn on “Allow auto-merge”.
 2. In Settings > Secrets and variables > Dependabot, add `GH_ACTION_TOKEN` holding a classic personal access token with `repo` and `workflow` scopes.
 
-Thanks to [Llewellyn Falco](https://llewellynfalco.blogspot.com) for the auto-merge trick.
+This enables an “auto-merge” job in the built-in workflow to keep your GitHub Actions dependencies up-to-date. Thanks to [Llewellyn Falco](https://llewellynfalco.blogspot.com) for sharing this auto-merge method.
 
 ## License
 
