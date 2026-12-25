@@ -38,4 +38,5 @@ Before first Xcode MCP call that needs project, run `XcodeOpenWorkspace`. Pass t
 ## Committing
 
 - Leave Swift formatting and shell script linting to pre-commit hook, which also runs Core tests.
+- When refactoring, commit each single refactoring. Hook's test run replaces any test script a skill calls for.
 - After commit, fix smells that `habit-hooks` reports, in Refactor phase, as separate commits, until `scripts/check_smells.sh` passes. Snooze only with explicit user approval.
