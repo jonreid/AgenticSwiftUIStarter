@@ -16,7 +16,7 @@ A SwiftUI template app for agentic coding with rapid test feedback, by the autho
 
 - A simple App/Core division. The “Core” Swift Package excludes views and has blazingly fast tests. Views are [humble](https://martinfowler.com/bliki/HumbleObject.html), showing information from the view models and relaying user input. The view models live in the core. Most functionality can be then be checked with the fastest tests.
 - Uses Xcode MCP to run App tests — much faster than using `xcodebuild test`.
-- Powerful [tests for SwiftUI views](https://qualitycoding.org/beyond-ui-tests-why-swiftui-unit-testing-matters/) using [ViewInspector](https://qualitycoding.org/viewinspector-swiftui-testing/). Helpers are provided are provided to simplify testing views which change state (`TestableView`) and for sheets (`InspectableSheet`).
+- Powerful [tests for SwiftUI views](https://qualitycoding.org/beyond-ui-tests-why-swiftui-unit-testing-matters/) using [ViewInspector](https://qualitycoding.org/viewinspector-swiftui-testing/). Helpers are provided are provided to simplify testing views which change state ([TestableView](https://github.com/jonreid/TestableView)) and for sheets (InspectableSheet).
 - [App launch bypass](https://qualitycoding.org/bypass-swiftui-app-launch-unit-testing/) to keep the first view from loading during testing.
 - Full interoperability between Swift Testing and XCTest. A failed assertion from other will cause tests to fail regardless of the test runner.
 - String Catalogs for App and Core, with generated symbols so Core tests can check text.
