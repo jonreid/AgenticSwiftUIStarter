@@ -2,6 +2,21 @@
 
 A SwiftUI template app for agentic coding with rapid test feedback, by the author of _[iOS Unit Testing by Example](https://iosunittestingbyexample.com)._ Inspired by [AgenticStarterProject](https://github.com/SDiamante13/AgenticStarterProject) by [Steven Diamante](https://diamantetechcoaching.com).
 
+## Contents
+
+- [Features](#features)
+  - [Agent Support](#agent-support)
+  - [Architecture and Testing](#architecture-and-testing)
+  - [Code Quality](#code-quality)
+  - [Continuous Integration Tooling](#continuous-integration-tooling)
+- [Requirements](#requirements)
+- [Getting Started](#getting-started)
+  - [Recommended Skills](#recommended-skills)
+  - [Make It Yours](#make-it-yours)
+  - [Dependabot Auto-Merge](#dependabot-auto-merge)
+- [License](#license)
+- [About the Author](#about-the-author)
+
 ## Features
 
 ### Agent Support
