@@ -75,17 +75,6 @@ To let agents use Xcode:
 - Add your app's domain terminology to `docs/glossary.md`.
 - When you add support for more languages, extend the preview check in `AGENTS.md` to also render the longest language — German is usually good for this. Also add a right-to-left language if you support any.
 
-### Running Tests
-
-From the project root:
-
-```sh
-scripts/test_core.sh  # Core tests, no simulator needed
-scripts/test_app.sh   # App tests, in the simulator
-```
-
-Or run the App tests in Xcode with Product > Test.
-
 ### Dependabot Auto-Merge
 
 Neither settings nor secrets are inherited from the template. Instead, configure them in your own GitHub repository:
