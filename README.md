@@ -58,6 +58,14 @@ To let agents use Xcode:
 1. In Xcode > Settings > Intelligence, set “Allow External Agents to Use Xcode Tools” to Always.
 2. The first time you open `claude` in the project, authorize the `xcode` MCP server.
 
+### Recommended Skills
+
+- [TDD](https://github.com/jonreid/TDDSkill) (Jon Reid): Keep your agent from jumping straight to code and backfilling potentially meaningless tests. Create a test plan. Go through red/green/refactor in small steps. Predict each failure and success, stopping when something unexpected occurs.
+- [Refactoring](https://github.com/lexler/skill-factory/tree/main/output_skills/practices/refactoring) (Lada Kesseler): Improve code in small, verified steps, committing after each change. Then take a step back and looking for improvements it missed.
+- [ViewInspector](https://github.com/jonreid/ViewInspectorSkill) (Jon Reid): Write SwiftUI unit tests by looking up what ViewInspector supports, instead of guessing.
+- [SwiftUI Pro](https://github.com/twostraws/SwiftUI-Agent-Skill) (Paul Hudson): Review SwiftUI code for modern APIs, data flow, accessibility, localization, resizable layouts, and performance.
+- [Discovery Tree](https://github.com/jonreid/DiscoveryTreeSkill) (Jon Reid): Instead of a flat to-do list, see your work as a tree. Break tasks into subtasks (and sub-subtasks) only as you discover what they need, and see at a glance what’s done, in progress, or blocked.
+
 ### Make It Yours
 
 - Replace this README with your own. Keep the instruction to run `./setup/install.sh`: Git doesn't clone hooks, so each new clone requires this step.
@@ -90,13 +98,6 @@ This enables an “auto-merge” job in the built-in workflow to keep your GitHu
 ## License
 
 Use, copy, modify, and distribute this template for any purpose, with no attribution required. Your project's license is yours to choose. Files with their own license header keep that license. The template is provided as is, without warranty of any kind.
-
-## See Also
-
-- [TDD Skill](https://github.com/jonreid/TDDSkill): Keep your agent from jumping straight to code and backfilling potentially meaningless tests. Create a test plan. Go through red/green/refactor in small steps. Predict each failure and success, stopping when something unexpected occurs.
-- [ViewInspector Skill](https://github.com/jonreid/ViewInspectorSkill): Write SwiftUI unit tests by looking up what ViewInspector supports, instead of guessing.
-- [TestableView](https://github.com/jonreid/TestableView): Simplify ViewInspector tests that use `@State` or `@Environment`, so you can concentrate on what you are testing.
-- [Discovery Tree Skill](https://github.com/jonreid/DiscoveryTreeSkill): Instead of a flat to-do list, see your work as a tree. Break tasks into subtasks (and sub-subtasks) only as you discover what they need, and see at a glance what’s done, in progress, or blocked.
 
 ## About the Author
 
