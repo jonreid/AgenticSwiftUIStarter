@@ -102,10 +102,10 @@ Use, copy, modify, and distribute this template for any purpose, with no attribu
 
 ## See Also
 
-- [TDD Skill](https://github.com/jonreid/TDDSkill): Keep your agent from jumping straight to code. It plans the test order, predicts each failure, and moves through red, green, and refactor in small steps, stopping when something surprises it.
+- [TDD Skill](https://github.com/jonreid/TDDSkill): Keep your agent from jumping straight to code and backfilling potentially meaningless tests. Create a test plan. Go through red/green/refactor in small steps. Predict each failure and success, stopping when something unexpected occurs.
 - [ViewInspector Skill](https://github.com/jonreid/ViewInspectorSkill): Write SwiftUI unit tests by looking up what ViewInspector supports, instead of guessing.
-- [TestableView](https://github.com/jonreid/TestableView): Cut the boilerplate from ViewInspector tests of views that use `@State` or `@Environment`, so you can zero in on your test’s intent.
-- [Discovery Tree Skill](https://github.com/jonreid/DiscoveryTreeSkill): Instead of a flat to-do list, see your work as a tree. Break tasks into subtrees only as you discover what they need, and see at a glance what’s done, in progress, or blocked.
+- [TestableView](https://github.com/jonreid/TestableView): Simplify ViewInspector tests that use `@State` or `@Environment`, so you can concentrate on what you are testing.
+- [Discovery Tree Skill](https://github.com/jonreid/DiscoveryTreeSkill): Instead of a flat to-do list, see your work as a tree. Break tasks into subtasks (and sub-subtasks) only as you discover what they need, and see at a glance what’s done, in progress, or blocked.
 
 ## About the Author
 
